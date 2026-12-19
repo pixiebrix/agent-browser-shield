@@ -38,7 +38,7 @@ const HostnamePattern = z
         return false;
       }
     },
-    { message: "must be a valid URLPattern hostname string" },
+    { error: "must be a valid URLPattern hostname string" },
   );
 
 const PathnamePattern = z
@@ -53,7 +53,7 @@ const PathnamePattern = z
         return false;
       }
     },
-    { message: "must be a valid URLPattern pathname string" },
+    { error: "must be a valid URLPattern pathname string" },
   );
 
 const SelectorRuleEntry = z
@@ -114,7 +114,7 @@ export const SiteFileSchema = z
       })
       .strict()
       .refine((value) => Object.keys(value).length > 0, {
-        message: "must declare at least one rule",
+        error: "must declare at least one rule",
       }),
   })
   .strict();
