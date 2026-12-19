@@ -142,8 +142,7 @@ function buildOverridesSchema(options: LoadOverridesOptions): z.ZodType {
   shape.siteDenylist = z
     .array(
       z.string().refine(isValidUrlPattern, {
-        message:
-          "expected URL Pattern string accepted by new URLPattern(entry)",
+        error: "expected URL Pattern string accepted by new URLPattern(entry)",
       }),
     )
     .optional();
