@@ -31,7 +31,7 @@ repos:
         exclude: (node_modules|\.venv)/
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.0
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2
         name: Lint Markdown files
@@ -72,11 +72,11 @@ repos:
           - "#"
 
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.6.4
+    rev: v2.6.10
     hooks:
       - id: biome-check
         name: Biome check (format + lint)
-        additional_dependencies: ["@biomejs/biome@2.6.4"]
+        additional_dependencies: ["@biomejs/biome@2.6.10"]
         # File scope here mirrors the `includes` in the root `biome.json`. Keep
         # them in sync — Biome resolves its own scope from biome.json; the regex
         # below is purely to skip invoking the hook on irrelevant changes.
@@ -120,7 +120,7 @@ repos:
         pass_filenames: false
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.2
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         name: Ruff lint
