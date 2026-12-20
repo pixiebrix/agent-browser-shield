@@ -113,7 +113,7 @@ Walkthrough:
 Rule IDs follow `<target>-<verb>`. Pick the verb that names what the rule
 actually does to the DOM, not the threat it addresses.
 [ADR-0002](./decisions/0002-rule-id-naming-taxonomy.md) defines the verbs, and
-`extension/src/rules/rule-metadata.ts` lists the existing IDs to follow.
+`extension/src/rules/rule-metadata.ts` lists the existing IDs.
 
 Picking between `hide` and `redact`: if the user can still meaningfully act on
 the element when it's gone (e.g. a floating overlay they would never read),

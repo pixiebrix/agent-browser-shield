@@ -97,12 +97,16 @@ canonical verbs:
   blank the data carrier (attribute value, text node, comment data) rather than
   detach the element, so SPA frameworks (React 19 metadata, Vue Teleport, Astro
   view transitions) keep live references to the rendered node and reconcile
-  cleanly on route change. A rule may detach an element outright only if the
-  page framework does not own it, such as an inline sprite definition.
+  cleanly on route change. `svg-sprite-strip` is the only exception — its
+  targets are inline sprite definitions the page framework does not own, so it
+  detaches the element outright. See
+  [ADR-0007](./decisions/0007-scrub-instead-of-detach-for-framework-dom.md)
+  before adding another.
 
-`-helper` is reserved for non-defensive agent affordances. See CONTRIBUTING.md →
-*Adding a new rule* → *Rule ID naming* for the longer write-up and the
-hide-vs-redact decision rule.
+`-helper` is reserved for non-defensive agent affordances. See
+[ADR-0002](./decisions/0002-rule-id-naming-taxonomy.md) for the taxonomy, and
+CONTRIBUTING.md → *Adding a new rule* → *Rule ID naming* for the hide-vs-redact
+decision rule.
 
 ## Rule authoring: re-scan SPA mutations
 
