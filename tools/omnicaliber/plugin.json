@@ -1,0 +1,137 @@
+{
+  "protocol": 2,
+  "id": "abs",
+  "version": "1.0.0",
+  "command": [
+    "uv",
+    "run",
+    "--script",
+    "./rules.py"
+  ],
+  "rules": {
+    "rule-catalog-parity": {
+      "guidance": "List each defense rule in the agent-browser-shield-config skill and on the docs Rules page, with the default from RULE_DEFAULTS. In the docs, put it under the heading of its group in rule-groups.ts.",
+      "sets": {
+        "catalog": {
+          "requires": [
+            "source"
+          ]
+        },
+        "groups": {
+          "requires": [
+            "source"
+          ]
+        },
+        "skill": {
+          "requires": [
+            "source"
+          ]
+        },
+        "docs": {
+          "requires": [
+            "source"
+          ]
+        }
+      },
+      "options_schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "implementation_files": [
+        "rule_catalog.py",
+        "common.py"
+      ]
+    },
+    "site-rule-types-parity": {
+      "guidance": "Describe each rule in SITE_DATA_RULE_IDS under Rule types in the agent-browser-shield-site-rules skill.",
+      "sets": {
+        "schema": {
+          "requires": [
+            "source"
+          ]
+        },
+        "skill": {
+          "requires": [
+            "source"
+          ]
+        }
+      },
+      "options_schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "implementation_files": [
+        "site_rule_types.py",
+        "common.py"
+      ]
+    },
+    "known-rule-ids": {
+      "guidance": "Name only rules that exist in RULE_DEFAULTS. After a rename, update the skills, docs and specs.",
+      "sets": {
+        "catalog": {
+          "requires": [
+            "source"
+          ]
+        },
+        "documents": {
+          "requires": [
+            "source"
+          ]
+        }
+      },
+      "options_schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "implementation_files": [
+        "documented_names.py",
+        "common.py"
+      ]
+    },
+    "known-dom-markers": {
+      "guidance": "Document only the data-abs-* attributes that dom-markers.ts declares. Agents search pages for these names.",
+      "sets": {
+        "registry": {
+          "requires": [
+            "source"
+          ]
+        },
+        "documents": {
+          "requires": [
+            "source"
+          ]
+        }
+      },
+      "options_schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "implementation_files": [
+        "documented_names.py",
+        "common.py"
+      ]
+    },
+    "adr-index-parity": {
+      "guidance": "Add each decision record to the index in decisions/README.md, with the status from its frontmatter.",
+      "sets": {
+        "records": {
+          "requires": [
+            "front_matter"
+          ]
+        },
+        "index": {
+          "requires": [
+            "source"
+          ]
+        }
+      },
+      "options_schema": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "implementation_files": [
+        "adr_index.py"
+      ]
+    }
+  }
+}

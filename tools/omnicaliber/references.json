@@ -1,0 +1,35 @@
+{
+  "projects": [
+    {
+      "name": "local",
+      "root": "../..",
+      "revision": "working-tree",
+      "gitignore": true,
+      "heading_anchors": "gfm",
+      "line_links": true,
+      "site_routes": [{ "prefix": "/agent-browser-shield/", "source": "docs/src/content/docs" }]
+    }
+  ],
+  "reference_types": [
+    {
+      "name": "adr",
+      "references": "\\bADR-(?P<id>[0-9]{4})\\b",
+      "definitions": "^decisions/(?P<id>[0-9]{4})-[^/]+\\.md$"
+    },
+    {
+      "name": "repository-path",
+      "references": "^`(?:\\./)?(?P<id>(?:\\.github|benchmark|clawhub|decisions|demo-site|docs|extension|scripts|skills|specs|tools)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\\.[a-z0-9]+)(?::[0-9]+(?:-[0-9]+)?)?`$",
+      "paths_from": "project",
+      "documents": [
+        "*.md",
+        "benchmark/**/*.md",
+        "clawhub/**/*.md",
+        "docs/**/*.md",
+        "docs/**/*.mdx",
+        "skills/**/*.md",
+        "specs/**/*.md",
+        "tools/**/*.md"
+      ]
+    }
+  ]
+}

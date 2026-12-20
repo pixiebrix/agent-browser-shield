@@ -1,0 +1,69 @@
+// Cross-file consistency checks. See tools/omnicaliber/README.md.
+{
+  $schema: "https://www.omnicaliber.com/schemas/omnicaliber.schema.json",
+  project: "tools/omnicaliber/references.json",
+  plugins: [{ manifest: "tools/omnicaliber/plugin.json", version: "1.0.0" }],
+  // No rule reads media, and a run with a baseline fails on it.
+  exclude: ["**/*.{avif,gif,ico,jpeg,jpg,png,webp}"],
+  rules: {
+    // House style uses em dashes.
+    "omnicaliber/no-em-dash": { enabled: false },
+    "omnicaliber/front-matter-truncated-value": { severity: "error" },
+    "omnicaliber/references-exist": { enabled: true },
+    "omnicaliber/link-text-matches-destination": {
+      options: {
+        patterns: [
+          {
+            name: "adr",
+            label: "\\bADR-(?<id>[0-9]{4})\\b",
+            destination: "^decisions/(?<id>[0-9]{4})-[^/]+\\.md$",
+          },
+        ],
+      },
+    },
+    "abs/rule-catalog-parity": {
+      sets: {
+        catalog: { files: ["extension/src/rules/rule-metadata.ts"] },
+        groups: { files: ["extension/src/lib/rule-groups.ts"] },
+        skill: { files: ["skills/agent-browser-shield-config/SKILL.md"] },
+        docs: { files: ["docs/src/content/docs/rules.md"] },
+      },
+    },
+    "abs/site-rule-types-parity": {
+      sets: {
+        schema: { files: ["extension/data/site-rules.schema.ts"] },
+        skill: { files: ["skills/agent-browser-shield-site-rules/SKILL.md"] },
+      },
+    },
+    "abs/known-rule-ids": {
+      sets: {
+        catalog: { files: ["extension/src/rules/rule-metadata.ts"] },
+        // decisions/ is left out: an accepted ADR keeps the names of its time.
+        documents: {
+          files: ["*.md", "{benchmark,clawhub,docs,skills,specs}/**/*.{md,mdx}"],
+        },
+      },
+    },
+    "abs/known-dom-markers": {
+      sets: {
+        registry: { files: ["extension/src/lib/dom-markers.ts"] },
+        documents: {
+          files: ["*.md", "{benchmark,clawhub,docs,skills,specs}/**/*.{md,mdx}"],
+        },
+      },
+    },
+    "abs/adr-index-parity": {
+      sets: {
+        records: { files: ["decisions/[0-9][0-9][0-9][0-9]-*.md"] },
+        index: { files: ["decisions/README.md"] },
+      },
+    },
+  },
+  overrides: [
+    {
+      // Placeholder links that the author of a new spec replaces.
+      files: ["specs/_template.md"],
+      rules: { "omnicaliber/references-exist": { enabled: false } },
+    },
+  ],
+}

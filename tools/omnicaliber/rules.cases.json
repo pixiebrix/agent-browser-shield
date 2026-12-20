@@ -1,0 +1,574 @@
+{
+  "config": "../../omnicaliber.json5",
+  "cases": [
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "every copy agrees",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "missing from the skill",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "extension/src/rules/rule-metadata.ts",
+          "substring": "ads-hide",
+          "message": "ads-hide is missing from the agent-browser-shield-config skill."
+        }
+      ]
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "missing from the docs",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "extension/src/rules/rule-metadata.ts",
+          "substring": "ads-hide",
+          "message": "ads-hide is missing from the docs Rules page."
+        }
+      ]
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "removed from the catalog",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "substring": "pii-redact",
+          "message": "pii-redact is not in RULE_DEFAULTS."
+        },
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "docs/src/content/docs/rules.md",
+          "substring": "pii-redact",
+          "message": "pii-redact is not in RULE_DEFAULTS."
+        }
+      ]
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "default changed in the catalog only",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": true,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "substring": "pii-redact",
+          "message": "pii-redact is off by default here and on in RULE_DEFAULTS."
+        },
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "docs/src/content/docs/rules.md",
+          "substring": "pii-redact",
+          "message": "pii-redact is off by default here and on in RULE_DEFAULTS."
+        }
+      ]
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "documented under another group",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/rule-catalog-parity",
+          "path": "docs/src/content/docs/rules.md",
+          "substring": "pii-redact",
+          "message": "pii-redact is under 'Ads' here and in the 'Data' group in the UI."
+        }
+      ]
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "an entry in an unknown shape stops the check",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": DEFAULT,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/rule-catalog-parity",
+        "status": "incomplete",
+        "set": "catalog",
+        "member": "extension/src/rules/rule-metadata.ts",
+        "reason_contains": "Could not read every rule"
+      }
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "a docs entry without a default stops the check",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/rule-catalog-parity",
+        "status": "incomplete",
+        "set": "docs",
+        "member": "docs/src/content/docs/rules.md",
+        "reason_contains": "Could not read every rule"
+      }
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "a renamed skill heading stops the check",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rules\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/rule-catalog-parity",
+        "status": "incomplete",
+        "set": "skill",
+        "member": "skills/agent-browser-shield-config/SKILL.md",
+        "reason_contains": "Could not read every rule"
+      }
+    },
+    {
+      "rule": "abs/site-rule-types-parity",
+      "name": "both lists agree",
+      "files": [
+        {
+          "path": "extension/data/site-rules.schema.ts",
+          "text": "export const SITE_DATA_RULE_IDS = [\n  \"footer-redact\",\n  \"reviews-redact\",\n] as const;\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-site-rules/SKILL.md",
+          "text": "## Rule types\n\n- **`footer-redact`** — footers.\n\n- **`reviews-redact`** — reviews.\n\n## Workflow\n"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "rule": "abs/site-rule-types-parity",
+      "name": "missing from the skill",
+      "files": [
+        {
+          "path": "extension/data/site-rules.schema.ts",
+          "text": "export const SITE_DATA_RULE_IDS = [\n  \"footer-redact\",\n  \"reviews-redact\",\n] as const;\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-site-rules/SKILL.md",
+          "text": "## Rule types\n\n- **`footer-redact`** — footers.\n\n\n## Workflow\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/site-rule-types-parity",
+          "path": "extension/data/site-rules.schema.ts",
+          "substring": "reviews-redact",
+          "message": "reviews-redact is missing from Rule types in the site-rules skill."
+        }
+      ]
+    },
+    {
+      "rule": "abs/site-rule-types-parity",
+      "name": "missing from the schema",
+      "files": [
+        {
+          "path": "extension/data/site-rules.schema.ts",
+          "text": "export const SITE_DATA_RULE_IDS = [\n  \"footer-redact\",\n] as const;\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-site-rules/SKILL.md",
+          "text": "## Rule types\n\n- **`footer-redact`** — footers.\n\n- **`reviews-redact`** — reviews.\n\n## Workflow\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/site-rule-types-parity",
+          "path": "skills/agent-browser-shield-site-rules/SKILL.md",
+          "substring": "reviews-redact",
+          "message": "reviews-redact is not in SITE_DATA_RULE_IDS."
+        }
+      ]
+    },
+    {
+      "rule": "abs/site-rule-types-parity",
+      "name": "a renamed schema constant stops the check",
+      "files": [
+        {
+          "path": "extension/data/site-rules.schema.ts",
+          "text": "export const IDS = [\n  \"footer-redact\",\n  \"reviews-redact\",\n] as const;\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-site-rules/SKILL.md",
+          "text": "## Rule types\n\n- **`footer-redact`** — footers.\n\n- **`reviews-redact`** — reviews.\n\n## Workflow\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/site-rule-types-parity",
+        "status": "incomplete",
+        "set": "schema",
+        "member": "extension/data/site-rules.schema.ts",
+        "reason_contains": "Could not find the list"
+      }
+    },
+    {
+      "rule": "abs/known-rule-ids",
+      "name": "known rules, CSS classes and placeholders",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "README.md",
+          "text": "`ads-hide` adds `[data-abs-rule=\"pii-redact\"]`, `.abs-cart-addon-annotate`, `abs-cart-addon-annotate` or `[data-abs-rule=\"<rule-id>\"]`.\n"
+        },
+        {
+          "path": "specs/0002-y.md",
+          "text": "# Y\n"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "rule": "abs/known-rule-ids",
+      "name": "a renamed rule",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "specs/0001-x.md",
+          "text": "See `footer-hide`.\n"
+        },
+        {
+          "path": "README.md",
+          "text": "`[data-abs-rule=\"ad-hide\"]`\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/known-rule-ids",
+          "path": "README.md",
+          "substring": "ad-hide",
+          "message": "No rule is called ad-hide."
+        },
+        {
+          "finding": "abs/known-rule-ids",
+          "path": "specs/0001-x.md",
+          "substring": "footer-hide",
+          "message": "No rule is called footer-hide."
+        }
+      ]
+    },
+    {
+      "rule": "abs/known-dom-markers",
+      "name": "registered markers and a family",
+      "files": [
+        {
+          "path": "extension/src/lib/dom-markers.ts",
+          "text": "export const A = \"data-abs-rule\";\nexport const B =\n  \"data-abs-orig-text\";\n"
+        },
+        {
+          "path": "README.md",
+          "text": "`data-abs-rule`, `data-abs-orig-text`, `data-abs-orig-*` and `data-abs-*`.\n"
+        },
+        {
+          "path": "specs/0002-y.md",
+          "text": "# Y\n"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "rule": "abs/known-dom-markers",
+      "name": "unknown marker and family",
+      "files": [
+        {
+          "path": "extension/src/lib/dom-markers.ts",
+          "text": "export const A = \"data-abs-rule\";\nexport const B =\n  \"data-abs-orig-text\";\n"
+        },
+        {
+          "path": "README.md",
+          "text": "`data-abs-gone` and `data-abs-old-*`.\n"
+        },
+        {
+          "path": "specs/0002-y.md",
+          "text": "# Y\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/known-dom-markers",
+          "path": "README.md",
+          "substring": "data-abs-gone",
+          "message": "dom-markers.ts does not declare data-abs-gone."
+        },
+        {
+          "finding": "abs/known-dom-markers",
+          "path": "README.md",
+          "substring": "data-abs-old-*",
+          "message": "dom-markers.ts does not declare data-abs-old-*."
+        }
+      ]
+    },
+    {
+      "rule": "abs/known-dom-markers",
+      "name": "an empty registry stops the check",
+      "files": [
+        {
+          "path": "extension/src/lib/dom-markers.ts",
+          "text": "export {};\n"
+        },
+        {
+          "path": "README.md",
+          "text": "`data-abs-rule`\n"
+        },
+        {
+          "path": "specs/0002-y.md",
+          "text": "# Y\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/known-dom-markers",
+        "status": "incomplete",
+        "set": "registry",
+        "member": "extension/src/lib/dom-markers.ts",
+        "reason_contains": "Could not find any markers"
+      }
+    },
+    {
+      "rule": "abs/adr-index-parity",
+      "name": "the index agrees",
+      "files": [
+        {
+          "path": "decisions/README.md",
+          "text": "| # | Title | Status |\n| --- | --- | --- |\n| [0001](./0001-a.md) | A `x` | Accepted (with a note) |\n"
+        },
+        {
+          "path": "decisions/0001-a.md",
+          "text": "---\nstatus: accepted\n---\n\n# A\n"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "rule": "abs/adr-index-parity",
+      "name": "another status in the index",
+      "files": [
+        {
+          "path": "decisions/README.md",
+          "text": "| # | Title | Status |\n| --- | --- | --- |\n| [0001](./0001-a.md) | A `x` | Accepted (with a note) |\n"
+        },
+        {
+          "path": "decisions/0001-a.md",
+          "text": "---\nstatus: proposed\n---\n\n# A\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/adr-index-parity",
+          "path": "decisions/README.md",
+          "substring": "Accepted (with a note)",
+          "message": "The index says 'Accepted (with a note)' and the record says 'proposed'."
+        }
+      ]
+    },
+    {
+      "rule": "abs/adr-index-parity",
+      "name": "a record missing from the index",
+      "files": [
+        {
+          "path": "decisions/README.md",
+          "text": "| # | Title | Status |\n| --- | --- | --- |\n| [0001](./0001-a.md) | A `x` | Accepted (with a note) |\n"
+        },
+        {
+          "path": "decisions/0001-a.md",
+          "text": "---\nstatus: accepted\n---\n\n# A\n"
+        },
+        {
+          "path": "decisions/0002-b.md",
+          "text": "---\nstatus: accepted\n---\n\n# A\n"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "abs/adr-index-parity",
+          "path": "decisions/0002-b.md",
+          "substring": "accepted",
+          "message": "0002-b.md is missing from the index in decisions/README.md."
+        }
+      ]
+    },
+    {
+      "rule": "abs/adr-index-parity",
+      "name": "a record without a status stops the check",
+      "files": [
+        {
+          "path": "decisions/README.md",
+          "text": "| # | Title | Status |\n| --- | --- | --- |\n| [0001](./0001-a.md) | A `x` | Accepted (with a note) |\n"
+        },
+        {
+          "path": "decisions/0001-a.md",
+          "text": "---\ndate: 2026-01-01\n---\n\n# A\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/adr-index-parity",
+        "status": "incomplete",
+        "set": "records",
+        "member": "decisions/0001-a.md",
+        "reason_contains": "no status"
+      }
+    }
+  ]
+}

@@ -33,6 +33,7 @@ that is not supported by one of those citations.
 | [0017](./0017-numeric-thresholds-as-rule-options.md)        | Numeric thresholds exposed as per-sub-rule options                                            | Accepted                                          |
 | [0018](./0018-per-site-enforcement-denylist.md)             | Per-site enforcement denylist authored from the popup; stored as URL Pattern strings          | Proposed                                          |
 | [0019](./0019-tab-scoped-enforcement-pause.md)              | Tab-scoped, non-persistent enforcement pause for fast recovery (reveal-everything + snooze)   | Proposed                                          |
+| [0020](./0020-cross-file-checks-with-omnicaliber.md)        | Check cross-file consistency with OmniCaliber                                                 | Proposed                                          |
 
 ## Conventions
 

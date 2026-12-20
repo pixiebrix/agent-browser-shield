@@ -32,6 +32,7 @@ uv.lock
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
+.omnicaliber-cache/
 .cache/
 coverage/
 *.lcov

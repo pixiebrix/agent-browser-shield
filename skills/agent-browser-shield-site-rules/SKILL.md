@@ -1,6 +1,6 @@
 ---
 name: agent-browser-shield-site-rules
-description: How to add a new host to `extension/data/sites/*.yaml` using the Playwright MCP — per-rule extraction recipe, selector signal hierarchy, false-positive checks, validation, and one-PR-per-host workflow. Use when the user wants to extend site coverage for `reviews-redact`, `comments-redact`, `footer-redact`, or `search-url-helper`, or when extracting/refreshing selectors for an existing host.
+description: How to add a new host to `extension/data/sites/*.yaml` using the Playwright MCP — per-rule extraction recipe, selector signal hierarchy, false-positive checks, validation, and one-PR-per-host workflow. Use when the user wants to extend site coverage for `reviews-redact`, `comments-redact`, `footer-redact`, `search-url-helper`, or `roach-motel-annotate`, or when extracting/refreshing selectors for an existing host.
 ---
 
 # Authoring per-site rule data
@@ -17,7 +17,7 @@ writing a new one.
 
 ## Rule types
 
-Only these four keys are valid in a site YAML:
+Only these five keys are valid in a site YAML:
 
 - **`reviews-redact`** — selectors for the UGC review section on product/place
   detail pages. Keep aggregate ratings near the product title visible; only hide
@@ -40,6 +40,12 @@ Only these four keys are valid in a site YAML:
   direct-lookup URL shapes. Phrase it so an agent can construct URLs without
   typing into search boxes. Subject to the composability rule below — do not
   include a template the agent can't fill from data it actually has.
+
+- **`roach-motel-annotate`** — a warning (not a selector) for a host documented
+  to make cancellation difficult. Takes a `difficulty` of `hard`, `very-hard`,
+  or `impossible`, plus an optional `cancellationUrl` and `notes`. Narrow it to
+  signup, subscription, and checkout pages with `pathnames`, and cite the
+  documentation in the file's header comment.
 
 ## The Playwright MCP workflow
 

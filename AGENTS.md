@@ -34,7 +34,7 @@ before making changes that touch a recorded decision — rule taxonomy, frame
 execution, DOM markers, the `lib/` ↔ `rules/` boundary, SPA re-scan,
 scrub-don't-detach, shadow-DOM coverage, rule defaults, telemetry posture,
 injection-pattern handling, lint stack, background-worker purity, CSS-first
-hide, and the release flow.
+hide, the release flow, and cross-file checks.
 
 ## Reference
 
@@ -53,7 +53,7 @@ Two linters run on `extension/`: Biome owns formatting plus its recommended rule
 set; ESLint runs only rules Biome doesn't have. The split is mechanical — do not
 duplicate a rule between them.
 
-- Biome config: `extension/biome.json`.
+- Biome config: `biome.json` at the repository root.
 - ESLint config: `extension/eslint.config.js` (flat config) — pulls in
   `@eslint/js`, `typescript-eslint`, and `eslint-plugin-unicorn`, then disables
   unicorn rules that overlap with Biome or are too opinionated for this repo.
@@ -70,6 +70,14 @@ just enforces `unicorn/prevent-abbreviations` so the React surface stays
 grep-friendly with the same naming conventions as the extension. The replacement
 allowlist (`props`, `ref`, `args`, loop counters, etc.) mirrors the extension's.
 `bun run check` in `demo-site/` runs Biome + ESLint.
+
+### Cross-file checks
+
+OmniCaliber checks facts that live in files of different languages (the rule
+catalog against the skills and docs, for example) and the links and paths in
+Markdown. It runs through pre-commit: `pre-commit run omnicaliber --all-files`.
+Keep rules about a single file in Biome or ESLint. See
+`tools/omnicaliber/README.md` for the checks and how to add one.
 
 ## Rule ID naming
 
