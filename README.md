@@ -374,9 +374,8 @@ commercial license if you need one.
 
 ## Security
 
-Please report vulnerabilities privately via GitHub's
-["Report a vulnerability"](https://github.com/pixiebrix/agent-browser-shield/security/advisories/new)
-form. Do **not** open a public issue for security problems.
+Please report vulnerabilities privately to <security@pixiebrix.com>. Do **not**
+open a public issue for security problems. See [SECURITY.md](./SECURITY.md).
 
 ## Privacy
 

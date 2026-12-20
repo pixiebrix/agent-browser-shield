@@ -44,8 +44,7 @@ passes by accident.
 
 To accept a finding in one place, add a suppression comment with a reason.
 `baseline.json` holds links that wait for content we don't have yet: the CLA
-form URL, `SECURITY.md`, and `CODE_OF_CONDUCT.md`. After you fix one, rewrite
-the baseline:
+form URL. After you fix one, rewrite the baseline:
 
 ```sh
 omnicaliber check --no-env-file --write-baseline tools/omnicaliber/baseline.json .
