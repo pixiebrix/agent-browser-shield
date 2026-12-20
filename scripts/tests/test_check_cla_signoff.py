@@ -34,7 +34,7 @@ def make_repo(tmp_path: Path) -> Path:
 
 
 def subjects(repo: Path) -> list[str]:
-    return [line.split(" ", 1)[1] for line in unsigned_commits("main", "topic", repo)]
+    return [subject for _, subject, _ in unsigned_commits("main", "topic", repo)]
 
 
 def test_signed_commits_pass(tmp_path: Path) -> None:
@@ -70,7 +70,7 @@ def test_email_case_and_second_signer_are_accepted(tmp_path: Path) -> None:
     assert subjects(repo) == []
 
 
-def test_merge_commits_are_skipped(tmp_path: Path) -> None:
+def test_clean_merge_commits_are_skipped(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     commit(repo, "Signed", "--signoff")
     git(repo, "switch", "main")
@@ -78,3 +78,24 @@ def test_merge_commits_are_skipped(tmp_path: Path) -> None:
     git(repo, "switch", "topic")
     git(repo, "merge", "--no-ff", "--no-edit", "main")
     assert subjects(repo) == []
+
+
+def test_merge_commit_with_its_own_changes_is_reported(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    commit(repo, "Signed", "--signoff")
+    git(repo, "switch", "main")
+    commit(repo, "Later on main")
+    git(repo, "switch", "topic")
+    git(repo, "merge", "--no-ff", "--no-commit", "main")
+    (repo / "extra.py").write_text("x = 1\n")
+    git(repo, "add", "extra.py")
+    commit(repo, "Merge with an extra file")
+    assert subjects(repo) == ["Merge with an extra file"]
+
+
+def test_the_author_address_is_returned(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    commit(repo, "Other", "--signoff", "--author=Ada <ada@users.noreply.example.com>")
+    assert [author for _, _, author in unsigned_commits("main", "topic", repo)] == [
+        "ada@users.noreply.example.com"
+    ]

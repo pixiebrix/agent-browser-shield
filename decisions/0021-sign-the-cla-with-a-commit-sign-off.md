@@ -42,6 +42,16 @@ skips branches in this repository, because only PixieBrix employees and
 Dependabot can push them. If someone outside PixieBrix gets write access, they
 must agree to the CLA first.
 
+The workflow helps honest contributors. It isn't a security control, so
+reviewers check what it can't:
+
+- A pull request can edit the workflow or `scripts/check_cla_signoff.py`,
+  because GitHub runs the pull request's own copy. The job has a read-only token
+  and no secrets.
+- An employee can push an outside contributor's commits to a branch here, which
+  the workflow skips.
+- The script checks a commit's author, not its co-authors.
+
 ## Pros and Cons of the Options
 
 ### Signing form
