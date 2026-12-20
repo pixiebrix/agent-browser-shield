@@ -27,21 +27,24 @@ with each other, but not with Markdown.
 
 ## Decision Outcome
 
-Chosen option: **OmniCaliber**, for checks that compare files in different
-languages or formats, and for links and paths in Markdown.
+Chosen option: **OmniCaliber**, first for files that must agree across languages
+or formats, and for links and paths in Markdown. It can also check single files.
+What decides the tool is what the check needs: OmniCaliber rules get source
+text, parsed data, or prose, but no TypeScript syntax tree or type information.
 
 This adds to [ADR-0012](./0012-biome-plus-eslint-split.md) and keeps its
 principle that no two tools check the same thing:
 
-| Check                                        | Tool                                         |
-| -------------------------------------------- | -------------------------------------------- |
-| Formatting and general lint for TS, JS, JSON | Biome, then ESLint for what Biome lacks      |
-| A project rule about one TypeScript file     | ESLint (`extension/eslint-rules/`)           |
-| CSS                                          | Stylelint                                    |
-| Python                                       | Ruff, Bandit, Pyright                        |
-| TypeScript modules that must agree           | The type checker or Jest (`catalog.test.ts`) |
-| Files in different languages that must agree | OmniCaliber                                  |
-| Links, anchors, and paths in Markdown        | OmniCaliber                                  |
+| Check                                                 | Tool                                         |
+| ----------------------------------------------------- | -------------------------------------------- |
+| Formatting and general lint for TS, JS, JSON          | Biome, then ESLint for what Biome lacks      |
+| A project rule that needs TypeScript syntax or types  | ESLint (`extension/eslint-rules/`)           |
+| CSS                                                   | Stylelint                                    |
+| Python                                                | Ruff, Bandit, Pyright                        |
+| TypeScript modules that must agree                    | The type checker or Jest (`catalog.test.ts`) |
+| Files in different languages that must agree          | OmniCaliber                                  |
+| Links, anchors, and paths in Markdown                 | OmniCaliber                                  |
+| A project rule about one Markdown, YAML, or JSON file | OmniCaliber, if no linter above has the rule |
 
 ### Consequences
 

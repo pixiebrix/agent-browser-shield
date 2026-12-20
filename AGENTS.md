@@ -71,13 +71,17 @@ grep-friendly with the same naming conventions as the extension. The replacement
 allowlist (`props`, `ref`, `args`, loop counters, etc.) mirrors the extension's.
 `bun run check` in `demo-site/` runs Biome + ESLint.
 
-### Cross-file checks
+### OmniCaliber
 
-OmniCaliber checks facts that live in files of different languages (the rule
-catalog against the skills and docs, for example) and the links and paths in
-Markdown. It runs through pre-commit: `pre-commit run omnicaliber --all-files`.
-Keep rules about a single file in Biome or ESLint. See
-`tools/omnicaliber/README.md` for the checks and how to add one.
+OmniCaliber checks that files in different languages agree (the rule catalog
+against the skills and docs, for example) and that links and paths in Markdown
+resolve. It can also check a single file, such as a skill, a workflow, or a data
+file. It runs through pre-commit: `pre-commit run omnicaliber --all-files`.
+
+Pick the tool by what a check needs. Use ESLint when a rule needs the TypeScript
+syntax tree or type information, which OmniCaliber rules don't get. Don't repeat
+a check that another linter already makes. See `tools/omnicaliber/README.md` for
+the checks and how to add one.
 
 ## Rule ID naming
 
