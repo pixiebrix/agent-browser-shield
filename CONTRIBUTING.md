@@ -138,11 +138,10 @@ bugs like `/order` matching `/orders`.
 
 ## Reporting bugs / requesting features
 
-Use the GitHub issue templates. For security vulnerabilities, please use the
-private "Report a vulnerability" form at
-<https://github.com/pixiebrix/agent-browser-shield/security/advisories/new>.
-Don't open a public issue for security problems — see
-[SECURITY.md](./SECURITY.md).
+Use the GitHub issue templates. For security vulnerabilities, use the private
+[Report a vulnerability](https://github.com/pixiebrix/agent-browser-shield/security/advisories/new)
+form or email <security@pixiebrix.com>. Don't open a public issue for security
+problems — see [SECURITY.md](./SECURITY.md).
 
 ## Legal: license and CLA
 
@@ -161,4 +160,5 @@ authorize your contribution (or sign a corporate CLA) before submitting.
 
 ## Code of conduct
 
-Be kind. Assume good faith. See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+Be kind. Assume good faith. This project follows the Contributor Covenant: see
+[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).

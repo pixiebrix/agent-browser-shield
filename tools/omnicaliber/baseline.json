@@ -97,8 +97,8 @@
           "namespace": "path",
           "id": "CONTRIBUTING.md"
         },
-        "snapshot": "0d787f95070934576a2fe5ff8041f19671c298086a2d3a6ffa13b2eb3b3645bc",
-        "representation": "0d787f95070934576a2fe5ff8041f19671c298086a2d3a6ffa13b2eb3b3645bc:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "snapshot": "6b066ab1a2e32dcd1013b9376b276a84920f71342b9ed33cfbfe3153f3d08f83",
+        "representation": "6b066ab1a2e32dcd1013b9376b276a84920f71342b9ed33cfbfe3153f3d08f83:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
         "evaluations": [
           {
             "check": "18:abs/known-rule-ids-",
@@ -189,28 +189,6 @@
             "message": "reference target does not exist: local:FORM_URL"
           },
           {
-            "id": "ff213e50777251ab4e5b700ac3951bd14c095e7ed082a2e0b23f38805c73c724:0",
-            "evaluation": {
-              "check": "28:omnicaliber/references-exist+missing",
-              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
-              "extraction": "source-lines-v1",
-              "scope": "source",
-              "complete": true,
-              "absence_complete": true
-            },
-            "anchors": [
-              {
-                "role": "primary",
-                "story": "source",
-                "text": "0:28:[SECURITY.md](./SECURITY.md).",
-                "occurrences": 1
-              }
-            ],
-            "positions": [],
-            "locations": [],
-            "message": "reference target does not exist: local:SECURITY.md"
-          },
-          {
             "id": "661e83c526f72f9fa4d0834c45f5457212f5a7d3cd873023d11edf7d7770059f:0",
             "evaluation": {
               "check": "28:omnicaliber/references-exist+missing",
@@ -231,37 +209,13 @@
             "positions": [],
             "locations": [],
             "message": "reference target does not exist: local:FORM_URL"
-          },
-          {
-            "id": "48bf7702560501869771af8819b2b221964d5ef759d007a1fe8dd968ea803979:0",
-            "evaluation": {
-              "check": "28:omnicaliber/references-exist+missing",
-              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
-              "extraction": "source-lines-v1",
-              "scope": "source",
-              "complete": true,
-              "absence_complete": true
-            },
-            "anchors": [
-              {
-                "role": "primary",
-                "story": "source",
-                "text": "32:74:Be kind. Assume good faith. See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).",
-                "occurrences": 1
-              }
-            ],
-            "positions": [],
-            "locations": [],
-            "message": "reference target does not exist: local:CODE_OF_CONDUCT.md"
           }
         ],
         "failures": []
       },
       "accepted": [
-        "48bf7702560501869771af8819b2b221964d5ef759d007a1fe8dd968ea803979:0",
         "661e83c526f72f9fa4d0834c45f5457212f5a7d3cd873023d11edf7d7770059f:0",
-        "d250adb24547f2cf0f63901c48ddf360ee60429893dfe88ad28c3b217c0208d0:0",
-        "ff213e50777251ab4e5b700ac3951bd14c095e7ed082a2e0b23f38805c73c724:0"
+        "d250adb24547f2cf0f63901c48ddf360ee60429893dfe88ad28c3b217c0208d0:0"
       ]
     },
     "LICENSING.md": {
