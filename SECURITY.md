@@ -2,8 +2,10 @@
 
 ## Report a vulnerability
 
-Email <security@pixiebrix.com>. Please don't open a public issue, pull request,
-or discussion.
+Use GitHub's private
+[Report a vulnerability](https://github.com/pixiebrix/agent-browser-shield/security/advisories/new)
+form, or email <security@pixiebrix.com>. Please don't open a public issue, pull
+request, or discussion.
 
 Include what you can of the following:
 
@@ -23,7 +25,7 @@ extension, read data that the extension stores, or turn off its protection.
 The extension can't catch every threat on a page. If a rule misses something and
 the details wouldn't help an attacker, open a
 [bug report](https://github.com/pixiebrix/agent-browser-shield/issues/new/choose)
-instead. If you aren't sure, send an email.
+instead. If you aren't sure, report it privately.
 
 ## Supported versions
 

@@ -138,9 +138,10 @@ bugs like `/order` matching `/orders`.
 
 ## Reporting bugs / requesting features
 
-Use the GitHub issue templates. For security vulnerabilities, email
-<security@pixiebrix.com>. Don't open a public issue for security problems — see
-[SECURITY.md](./SECURITY.md).
+Use the GitHub issue templates. For security vulnerabilities, use the private
+[Report a vulnerability](https://github.com/pixiebrix/agent-browser-shield/security/advisories/new)
+form or email <security@pixiebrix.com>. Don't open a public issue for security
+problems — see [SECURITY.md](./SECURITY.md).
 
 ## Legal: license and CLA
 
