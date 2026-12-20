@@ -86,31 +86,27 @@ the checks and how to add one.
 ## Rule ID naming
 
 Rule IDs follow `<target>-<verb>` and the verb names what the rule does to the
-DOM. Five canonical verbs:
+DOM. `extension/src/rules/rule-metadata.ts` lists the existing IDs. Five
+canonical verbs:
 
 - `annotate` — adds agent-readable info; page content unchanged
-  (`cart-addon-annotate`, `roach-motel-annotate`)
 - `hide` — visually conceals via `display: none`; element stays in DOM
-  (`ads-hide`, `cookie-banner-hide`, `chat-widget-hide`,
-  `newsletter-modal-hide`)
-- `redact` — replaces content with a click-to-reveal placeholder (`pii-redact`,
-  `secrets-redact`, `comments-redact`, `prompt-injection-redact`)
+- `redact` — replaces content with a click-to-reveal placeholder
 - `sanitize` — keeps the element and cleans attributes/text/state
-  (`json-ld-sanitize`, `attribute-injection-sanitize`, `confirmshame-sanitize`,
-  `checkout-checkbox-sanitize`)
 - `strip` — removes the agent-readable content from the DOM. Most strip rules
   blank the data carrier (attribute value, text node, comment data) rather than
   detach the element, so SPA frameworks (React 19 metadata, Vue Teleport, Astro
   view transitions) keep live references to the rendered node and reconcile
-  cleanly on route change. `svg-sprite-strip` is the exception — its targets are
-  inline sprite definitions the page framework does not own, so it detaches the
-  element outright. (`noscript-strip`, `html-comment-strip`,
-  `hidden-text-strip`, `svg-sprite-strip`, `svg-text-strip`,
-  `meta-injection-strip`)
+  cleanly on route change. `svg-sprite-strip` is the only exception — its
+  targets are inline sprite definitions the page framework does not own, so it
+  detaches the element outright. See
+  [ADR-0007](./decisions/0007-scrub-instead-of-detach-for-framework-dom.md)
+  before adding another.
 
-`-helper` is reserved for non-defensive agent affordances (`search-url-helper`).
-See CONTRIBUTING.md → *Adding a new rule* → *Rule ID naming* for the longer
-write-up and the hide-vs-redact decision rule.
+`-helper` is reserved for non-defensive agent affordances. See
+[ADR-0002](./decisions/0002-rule-id-naming-taxonomy.md) for the taxonomy, and
+CONTRIBUTING.md → *Adding a new rule* → *Rule ID naming* for the hide-vs-redact
+decision rule.
 
 ## Rule authoring: re-scan SPA mutations
 

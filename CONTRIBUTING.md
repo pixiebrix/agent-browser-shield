@@ -111,15 +111,9 @@ Walkthrough:
 ### Rule ID naming
 
 Rule IDs follow `<target>-<verb>`. Pick the verb that names what the rule
-actually does to the DOM, not the threat it addresses:
-
-| Verb       | Use when the rule…                                                                                                                                                                                                                  | Examples                                                                                                                  |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `annotate` | adds an agent-readable warning or affordance; page content unchanged                                                                                                                                                                | `cart-addon-annotate`, `roach-motel-annotate`                                                                             |
-| `hide`     | visually conceals with `display: none`; element stays in the DOM                                                                                                                                                                    | `ads-hide`, `cookie-banner-hide`, `chat-widget-hide`, `newsletter-modal-hide`                                             |
-| `redact`   | replaces content with a click-to-reveal placeholder                                                                                                                                                                                 | `pii-redact`, `secrets-redact`, `comments-redact`, `prompt-injection-redact`                                              |
-| `sanitize` | keeps the element and cleans its attributes / text / form state                                                                                                                                                                     | `json-ld-sanitize`, `attribute-injection-sanitize`, `confirmshame-sanitize`, `checkout-checkbox-sanitize`                 |
-| `strip`    | removes the agent-readable content from the DOM (usually by blanking the data carrier — attribute value, text node, comment data — so SPA framework references stay valid; `svg-sprite-strip` detaches the sprite element outright) | `noscript-strip`, `html-comment-strip`, `hidden-text-strip`, `svg-sprite-strip`, `svg-text-strip`, `meta-injection-strip` |
+actually does to the DOM, not the threat it addresses.
+[ADR-0002](./decisions/0002-rule-id-naming-taxonomy.md) defines the verbs, and
+`extension/src/rules/rule-metadata.ts` lists the existing IDs.
 
 Picking between `hide` and `redact`: if the user can still meaningfully act on
 the element when it's gone (e.g. a floating overlay they would never read),
@@ -127,9 +121,9 @@ prefer `hide` with an in-place `display: none`. If the element occupies in-flow
 content the user/agent might want back on demand, prefer `redact` with a
 click-to-reveal placeholder.
 
-The `-helper` suffix is reserved for `search-url-helper` and any future
-agent-affordance rules that aren't defensive — they sit outside the verb
-taxonomy because they add capability rather than remove a problem.
+The `-helper` suffix is reserved for agent-affordance rules that aren't
+defensive — they sit outside the verb taxonomy because they add capability
+rather than remove a problem.
 
 URL gating uses
 [`urlpattern-polyfill`](https://github.com/kenchris/urlpattern-polyfill). Use
