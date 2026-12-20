@@ -9,8 +9,8 @@ legal boilerplate (CLA + license) you'll be agreeing to.
 1. Fork, clone, and run the setup below.
 2. Create a feature branch off `main`.
 3. Make your change. Add or update tests. Run `bun run check && bun run test`.
-4. Open a PR. Sign the CLA via the [signing form](FORM_URL) on your first PR
-   (one-time).
+4. Commit with `git commit -s` to agree to the [CLA](./.github/CLA.md), and open
+   a PR.
 5. A maintainer will review.
 
 ## Project status
@@ -143,11 +143,35 @@ problems — see [SECURITY.md](./SECURITY.md).
 license. Read [`LICENSING.md`](./LICENSING.md) for what that allows and how to
 obtain a commercial license if you intend to build a competing product.
 
-By submitting a pull request, you agree to the
-[PixieBrix Contributor License Agreement](./.github/CLA.md). Sign once via the
-[signing form](FORM_URL) — it takes a minute, and the signature carries over to
-all future PRs. The CLA grants PixieBrix the right to relicense your
-contribution under commercial terms; you retain copyright in your work.
+To contribute, you must agree to the
+[PixieBrix Contributor License Agreement](./.github/CLA.md) (CLA). The CLA
+grants PixieBrix the right to relicense your contribution under commercial
+terms; you retain copyright in your work.
+
+Sign the CLA by adding a `Signed-off-by` line to each commit. Git adds it for
+you, with the name and email address from your Git configuration:
+
+```sh
+git commit -s
+```
+
+In this repository, the line means that you agree to the CLA, not only to the
+Developer Certificate of Origin that other projects use it for.
+
+If you forgot it, sign off the commits on your branch and force-push:
+
+```sh
+git fetch https://github.com/pixiebrix/agent-browser-shield main
+git rebase --signoff FETCH_HEAD
+git push --force-with-lease
+```
+
+Sign off only your own commits. If a commit has a co-author, they must agree
+too, with their own `Signed-off-by` line.
+
+PixieBrix employees who push branches to this repository don't need to sign off.
+Before you push someone else's commits here, make sure that their author signed
+them off, because CI checks only pull requests from forks.
 
 If your employer owns the IP you create on the clock, please get them to
 authorize your contribution (or sign a corporate CLA) before submitting.

@@ -32,8 +32,8 @@ passed.
 
 1. **A baseline run fails on image files that no rule reads.**
    `--write-baseline` and `--baseline` exit with code 2: "baselines are not
-   supported for this media input". Expected: skip them. We exclude image
-   extensions.
+   supported for this media input". Expected: skip them. We excluded image
+   extensions while we had a baseline.
 2. **`--pre-commit` rejects `.` with a message about another option.** With
    `--pre-commit --error-on unmatched-override .`, the CLI says that
    `--error-on unmatched-override` "requires a directory input that contains the

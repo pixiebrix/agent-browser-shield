@@ -57,9 +57,10 @@ We respond within 5 business days.
 
 ## Contributions
 
-By submitting a pull request to this repository, you agree to the terms of
-PixieBrix's Contributor License Agreement (CLA). Sign once via the
-[CLA form](FORM_URL) — see [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
+Contributors agree to PixieBrix's
+[Contributor License Agreement](./.github/CLA.md) (CLA) by signing off their
+commits with `git commit -s`. See
+[CONTRIBUTING.md](./CONTRIBUTING.md#legal-license-and-cla) for details.
 
 The CLA grants PixieBrix the right to relicense your contribution — including
 under commercial terms — which is what lets us sell commercial licenses to

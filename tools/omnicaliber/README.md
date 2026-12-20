@@ -43,12 +43,6 @@ passes by accident.
 - `references.json` configures links and paths.
 
 To accept a finding in one place, add a suppression comment with a reason.
-`baseline.json` holds links that wait for content we don't have yet: the CLA
-form URL. After you fix one, rewrite the baseline:
-
-```sh
-omnicaliber check --no-env-file --write-baseline tools/omnicaliber/baseline.json .
-```
 
 ## Upgrade
 

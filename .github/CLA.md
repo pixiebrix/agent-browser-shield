@@ -2,9 +2,10 @@
 
 Thank you for your interest in contributing to PixieBrix, Inc. ("PixieBrix").
 This Contributor License Agreement ("Agreement") documents the rights granted by
-contributors to PixieBrix. By signing this Agreement (by posting the designated
-comment on a pull request), you ("You") agree to the following terms for Your
-past, present, and future Contributions submitted to PixieBrix.
+contributors to PixieBrix. By signing this Agreement (by adding a
+`Signed-off-by` line with Your name and email address to a commit that You
+Submit), you ("You") agree to the following terms for Your past, present, and
+future Contributions submitted to PixieBrix.
 
 ## 1. Definitions
 

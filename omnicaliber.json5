@@ -3,8 +3,6 @@
   $schema: "https://www.omnicaliber.com/schemas/omnicaliber.schema.json",
   project: "tools/omnicaliber/references.json",
   plugins: [{ manifest: "tools/omnicaliber/plugin.json", version: "1.0.0" }],
-  // No rule reads media, and a run with a baseline fails on it.
-  exclude: ["**/*.{avif,gif,ico,jpeg,jpg,png,webp}"],
   rules: {
     // House style uses em dashes.
     "omnicaliber/no-em-dash": { enabled: false },

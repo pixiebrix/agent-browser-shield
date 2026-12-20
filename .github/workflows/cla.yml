@@ -1,0 +1,32 @@
+name: CLA sign-off
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sign-off:
+    name: Commits are signed off
+    # Only people with write access can push a branch to this repository, and they
+    # contribute under their employment terms. `author_association` can't tell
+    # them apart: GitHub reports a private organization member as a contributor.
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          # The check reads every commit between the base branch and the head.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Check for Signed-off-by lines
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: uv run scripts/check_cla_signoff.py "origin/$BASE_REF" "$HEAD_SHA"
