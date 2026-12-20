@@ -25,7 +25,9 @@ def collect_catalog(member, _options):
     if member.set == "catalog":
         facts = [(span, [rule, on]) for span, rule, on in rule_defaults(source) or []]
     elif member.set == "groups":
-        groups = [(group[1], string_list(source, *group.span(2))) for group in GROUP.finditer(source)]
+        groups = [
+            (group[1], string_list(source, *group.span(2))) for group in GROUP.finditer(source)
+        ]
         if len(groups) == len(GROUP_LIST.findall(source)) and all(rules for _, rules in groups):
             facts = [(rule.span(1), [rule[1], label]) for label, rules in groups for rule in rules]
     elif member.set == "skill":

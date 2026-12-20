@@ -106,9 +106,8 @@ for the build-time workflow.
 - `hidden-fee-annotate` — on checkout-like URLs, prepend
   `[abs: drip-pricing fee]` to order-summary lines that carry a mandatory fee.
   The line itself stays
-- `form-prefill-annotate` — on checkout-like URLs, prepend
-  an `[abs: …]` note to form controls that arrive with a default value.
-  The value itself is unchanged
+- `form-prefill-annotate` — on checkout-like URLs, prepend an `[abs: …]` note to
+  form controls that arrive with a default value. The value itself is unchanged
 - `hidden-affiliate-sanitize` — on checkout-like URLs, clear affiliate, UTM, and
   referral values in hidden inputs; the inputs stay
 - `roach-motel-annotate` — on signup, subscription, and checkout pages of sites
