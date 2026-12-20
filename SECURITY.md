@@ -18,16 +18,18 @@ keys.
 
 ## What counts as a security problem
 
-Report a problem privately if it compromises the extension itself, its build and
-release process, or the other code in this repository. For example, a page might
-be able to run code through the extension, read data that the extension stores,
-or turn off its protection.
+The extension runs in your browser. It has no server, and it isn't a library, so
+few problems are security problems. Report a problem privately if it lets
+someone:
+
+- Use the extension's browser access, for example to run code on other sites.
+- Read the OpenAI API key that you can save in the extension's options.
+- Change what we release, for example through the build process.
 
 For everything else,
 [open an issue](https://github.com/pixiebrix/agent-browser-shield/issues/new/choose).
-That includes a threat that a rule misses, content that a rule changes by
-mistake, ideas for better rules, and ordinary bugs. The extension can't catch
-every threat on a page, so a miss isn't a security problem.
+That includes threats that a rule misses, content that a rule changes by
+mistake, ideas for better rules, and ordinary bugs.
 
 ## Supported versions
 
