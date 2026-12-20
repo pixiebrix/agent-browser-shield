@@ -16,16 +16,18 @@ Include what you can of the following:
 Use test data only. Don't include real personal information, passwords, or API
 keys.
 
-## What to report
+## What counts as a security problem
 
-Report problems in the extension, its build and release process, or the other
-code in this repository. Examples are a page that can run code through the
-extension, read data that the extension stores, or turn off its protection.
+Report a problem privately if it compromises the extension itself, its build and
+release process, or the other code in this repository. For example, a page might
+be able to run code through the extension, read data that the extension stores,
+or turn off its protection.
 
-The extension can't catch every threat on a page. If a rule misses something and
-the details wouldn't help an attacker, open a
-[bug report](https://github.com/pixiebrix/agent-browser-shield/issues/new/choose)
-instead. If you aren't sure, report it privately.
+For everything else,
+[open an issue](https://github.com/pixiebrix/agent-browser-shield/issues/new/choose).
+That includes a threat that a rule misses, content that a rule changes by
+mistake, ideas for better rules, and ordinary bugs. The extension can't catch
+every threat on a page, so a miss isn't a security problem.
 
 ## Supported versions
 
