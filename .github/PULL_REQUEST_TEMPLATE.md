@@ -21,6 +21,6 @@ suite — list here only what CI can't catch. -->
 
 ## CLA
 
-- [ ] I have signed the
-  [PixieBrix Contributor License Agreement](../.github/CLA.md) via the
-  [signing form](FORM_URL) (one-time; carries over to future PRs).
+- [ ] I signed off my commits (`git commit -s`) to agree to the
+  [PixieBrix Contributor License Agreement](../.github/CLA.md). Not needed for
+  PixieBrix employees.

@@ -1,0 +1,33 @@
+name: CLA sign-off
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sign-off:
+    name: Commits are signed off
+    # PixieBrix members contribute under their employment terms. GitHub reports a
+    # member whose membership is private as a contributor, so they sign off too.
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      !contains(fromJSON('["OWNER", "MEMBER"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          # The check reads every commit between the base branch and the head.
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Check for Signed-off-by lines
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: uv run scripts/check_cla_signoff.py "origin/$BASE_REF" "$HEAD_SHA"

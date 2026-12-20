@@ -183,8 +183,6 @@ repos:
         entry: omnicaliber check --force-exclude
         args:
           - --no-env-file
-          - --baseline
-          - tools/omnicaliber/baseline.json
           - --error-on
           - unmatched-override
           - .
