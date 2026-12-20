@@ -81,7 +81,9 @@ See [`benchmark/README.md`](./benchmark/README.md) for the full workflow.
 - **Commit messages.** Imperative mood, brief subject, body explains motivation
   when it's not obvious.
 - **Don't bypass hooks.** Pre-commit hooks run gitleaks, Biome, ESLint, Ruff,
-  and markdownlint. Fix the issue rather than passing `--no-verify`.
+  markdownlint, and [OmniCaliber](./tools/omnicaliber/README.md), which checks
+  that docs, skills, and code agree. Fix the issue rather than passing
+  `--no-verify`.
 
 ## Adding a new rule
 

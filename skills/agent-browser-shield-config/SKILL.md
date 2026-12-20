@@ -75,6 +75,19 @@ for the build-time workflow.
   font-size:0, off-screen blocks). Preserves SR-only text
   (.sr-only/.visually-hidden classes, plus the 1×1 + overflow:hidden structural
   envelope used by Amazon's `a-offscreen` etc.)
+- `unicode-invisibles-strip` — remove code points with no visible glyph (Unicode
+  Tags, bidi overrides, zero-width characters) from text and attribute values.
+  Joiners and directional marks that scripts and emoji need are preserved
+- `noscript-strip` — blank the content of `<noscript>` elements, which a browser
+  with JavaScript never shows to a human
+- `json-ld-sanitize` — blank JSON-LD string fields that match the
+  prompt-injection pattern set; price, availability, rating, and other
+  structural fields are preserved
+- `attribute-injection-sanitize` — remove agent-readable attributes
+  (`aria-label`, `alt`, `title`, `placeholder`, …) whose value matches the
+  prompt-injection pattern set
+- `meta-injection-strip` — blank `<meta>` content and `<title>` text that
+  matches the prompt-injection pattern set
 - `newsletter-modal-hide` — strip newsletter modals
 - `svg-sprite-strip` — strip inline SVG sprite definitions
 - `svg-text-strip` — blank injection-shaped text inside in-page SVG `<title>`,
@@ -90,6 +103,16 @@ for the build-time workflow.
   publisher's CMS that bypass the network-level selectors in `ads-hide`.
   Replaces matching cards with click-to-reveal placeholders.
 - `cart-addon-annotate` — flag likely sneak-into-basket add-ons
+- `hidden-fee-annotate` — on checkout-like URLs, prepend
+  `[abs: drip-pricing fee]` to order-summary lines that carry a mandatory fee.
+  The line itself stays
+- `form-prefill-annotate` — on checkout-like URLs, prepend an `[abs: …]` note to
+  form controls that arrive with a default value. The value itself is unchanged
+- `hidden-affiliate-sanitize` — on checkout-like URLs, clear affiliate, UTM, and
+  referral values in hidden inputs; the inputs stay
+- `roach-motel-annotate` — on signup, subscription, and checkout pages of sites
+  documented to make cancellation difficult, embed a screen-reader-only landmark
+  with a difficulty grade and the cancel URL when known. Top frame only
 - `link-spoof-annotate` — flag `<a>` elements whose visible text mixes scripts
   (homoglyph) or shows a domain that doesn't match the link's actual host.
   Renders a visible inline chip next to the anchor; useful for vision-based
@@ -99,13 +122,13 @@ for the build-time workflow.
   IKEA, Home Depot, REI, GitHub, Wikipedia, Hacker News, hn.algolia.com, MDN,
   npm, weather.gov, arXiv, Python docs, BBC) so agents can navigate by URL
   instead of typing into search boxes
-- `irrelevant-sections-redact` — AI-classified hide of engagement / exploration
-  rails (related products, "you might also like", recommended articles, trending
-  now, sponsored, site-wide navigation rails). Calls a small LLM in the
-  background worker; requires an OpenAI API key — either bundled at build time
-  via `OPENAI_API_KEY` or saved on the options page. Until a key is configured
-  the toggle shows as Unavailable. Hidden sections become click-to-reveal
-  placeholders.
+- `irrelevant-sections-redact` — **off by default.** AI-classified hide of
+  engagement / exploration rails (related products, "you might also like",
+  recommended articles, trending now, sponsored, site-wide navigation rails).
+  Calls a small LLM in the background worker; requires an OpenAI API key —
+  either bundled at build time via `OPENAI_API_KEY` or saved on the options
+  page. Until a key is configured the toggle shows as Unavailable. Hidden
+  sections become click-to-reveal placeholders.
 - `cross-origin-frame-redact` — **experimental, off by default.** Replace
   cross-origin embedded frame-like elements with click-to-reveal placeholders so
   an agent reading the parent page doesn't ingest embedded-origin content.
@@ -115,6 +138,15 @@ for the build-time workflow.
   alone. Off by default because legitimate cross-origin embeds (payment widgets,
   OAuth pop-ins, video) are common and removing them breaks those flows until
   revealed.
+- `schema-trust-sanitize` — **experimental, off by default.** Blank the name,
+  URL, and ID of schema.org organization claims whose URL is on a different
+  registrable domain than the page
+- `trust-badge-annotate` — **experimental, off by default.** Add a chip to
+  image-shaped trust badges (Norton Secured, BBB Accredited, …) noting that page
+  content can't verify the claim
+- `closed-shadow-root-annotate` — **experimental, off by default.** Prepend a
+  screen-reader-only landmark when the page attaches closed shadow roots, which
+  the extension can't see inside. Top frame only
 - `webdriver-probe-annotate` — **experimental, off by default.** Wrap
   `navigator.webdriver`'s getter on the top-level document and prepend a
   screen-reader-only landmark when the page reads it — a precondition for

@@ -147,7 +147,7 @@ the second page unprotected with no warning.
   service-worker bundle (they touch DOM at module scope, which would crash the
   worker). `lib/storage.ts` imports IDs from `rule-metadata.ts` (pure data)
   rather than the catalog. A post-build canary
-  (`scripts/check-background-purity.ts`) blocks regressions. See
+  (`extension/scripts/check-background-purity.ts`) blocks regressions. See
   [ADR-0013](../decisions/0013-background-worker-purity-canary.md).
 
 ## Non-functional requirements
@@ -178,8 +178,7 @@ the second page unprotected with no warning.
 - FR-10, FR-11: `extension/src/lib/placeholder.ts`,
   `extension/src/lib/selector-hide-rule.ts`,
   `extension/src/lib/css-hide-stylesheet.ts`.
-- FR-12: `extension/src/lib/dom-markers.ts`,
-  `extension/eslint-rules/no-data-abs-literal.js`, `extension/eslint.config.js`.
+- FR-12: `extension/src/lib/dom-markers.ts`, `extension/eslint.config.js`.
 - FR-13, FR-14, FR-15: `extension/src/lib/rule-engine.ts`,
   `extension/src/lib/enforcement.ts`, `extension/src/lib/availability.ts`.
 - FR-16, FR-17, FR-18: `extension/src/lib/placeholder.ts`,

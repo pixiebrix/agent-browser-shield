@@ -22,11 +22,15 @@ repo. Fetch it on demand:
 uv run scripts/fetch_bu_bench.py
 ```
 
+<!-- omnicaliber-disable omnicaliber/references-exist: the script downloads this file, and Git ignores it -->
+
 The script downloads
 `https://raw.githubusercontent.com/browser-use/benchmark/main/BU_Bench_V1.enc`
 to `benchmark/BU_Bench_V1.enc`, which is gitignored. The decryption passphrase
 is hardcoded in `scripts/_bu_bench.py` (it matches upstream's `run_eval.py`).
 Pass `--force` to re-download.
+
+<!-- omnicaliber-enable omnicaliber/references-exist -->
 
 ## Workflow
 

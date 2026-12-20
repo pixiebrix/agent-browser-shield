@@ -141,7 +141,8 @@ vague reports into evidence.
   `extension/src/popup/use-tab-debug-trace.ts`.
 - FR-6, FR-7, FR-8: `extension/src/dump-trace-bridge.ts`,
   `extension/src/lib/dump-trace-bridge-source.ts`,
-  `extension/src/lib/dump-trace-bridge-registration.ts`,
+  `extension/src/lib/page-world-hook.ts`,
+  `extension/src/lib/page-world-hooks.ts`,
   `extension/src/lib/dump-trace-content-bridge.ts`.
 - FR-9, FR-10: `extension/src/background.ts` (`chrome.tabs.onUpdated` and
   `chrome.tabs.onRemoved` handlers).

@@ -1,0 +1,373 @@
+{
+  "version": 4,
+  "entries": {
+    ".github/PULL_REQUEST_TEMPLATE.md": {
+      "version": 1,
+      "revision": {
+        "document": {
+          "namespace": "path",
+          "id": ".github/PULL_REQUEST_TEMPLATE.md"
+        },
+        "snapshot": "e59e639c7d557e6b8ba15ec545f2ca2d8a063b93723459a19639f1e35f8e2def",
+        "representation": "e59e639c7d557e6b8ba15ec545f2ca2d8a063b93723459a19639f1e35f8e2def:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "evaluations": [
+          {
+            "check": "28:omnicaliber/references-exist+missing",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "28:omnicaliber/references-exist-",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/suppression-reason-",
+            "semantics": "rule-definition-v2:3d73730b07888cc98bc28c8e608f5a7b1e50e197b8fc17974b010c5a412670bb",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/unused-suppression-",
+            "semantics": "rule-definition-v2:f3a77e0915406340abbe1f46a224f5c518b6e2864241aead7b9c0730f38fa120",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "40:omnicaliber/front-matter-truncated-value-",
+            "semantics": "rule-definition-v2:98ca011c0db55ed9c2193480822ce92950a37f251ed39051b0e7ba3a49aeaf84",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "41:omnicaliber/link-text-matches-destination-",
+            "semantics": "rule-definition-v2:a8f1740f91a70e010850d28234e13c396946c0fc07d7d83b5d78b13b8776186f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "0f9c72927ec2de54f6024ace4ba7fdb29502c6375d30406f1f5cc6c2a938c267:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "2:26:  [signing form](FORM_URL) (one-time; carries over to future PRs).",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:.github/FORM_URL"
+          }
+        ],
+        "failures": []
+      },
+      "accepted": [
+        "0f9c72927ec2de54f6024ace4ba7fdb29502c6375d30406f1f5cc6c2a938c267:0"
+      ]
+    },
+    "CONTRIBUTING.md": {
+      "version": 1,
+      "revision": {
+        "document": {
+          "namespace": "path",
+          "id": "CONTRIBUTING.md"
+        },
+        "snapshot": "0d787f95070934576a2fe5ff8041f19671c298086a2d3a6ffa13b2eb3b3645bc",
+        "representation": "0d787f95070934576a2fe5ff8041f19671c298086a2d3a6ffa13b2eb3b3645bc:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "evaluations": [
+          {
+            "check": "18:abs/known-rule-ids-",
+            "semantics": "file-set-rule-v1:366b26ae7494d1837cd490cc30d6ce44ad4d73bc3067dceb16cf5bb7f1e6baf0",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "21:abs/known-dom-markers-",
+            "semantics": "file-set-rule-v1:ac703809430c17e1376798b8bb16bd55041c4cf9d5f0257e403fc198cce8b313",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "28:omnicaliber/references-exist+missing",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "28:omnicaliber/references-exist-",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/suppression-reason-",
+            "semantics": "rule-definition-v2:3d73730b07888cc98bc28c8e608f5a7b1e50e197b8fc17974b010c5a412670bb",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/unused-suppression-",
+            "semantics": "rule-definition-v2:f3a77e0915406340abbe1f46a224f5c518b6e2864241aead7b9c0730f38fa120",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "40:omnicaliber/front-matter-truncated-value-",
+            "semantics": "rule-definition-v2:98ca011c0db55ed9c2193480822ce92950a37f251ed39051b0e7ba3a49aeaf84",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "41:omnicaliber/link-text-matches-destination-",
+            "semantics": "rule-definition-v2:a8f1740f91a70e010850d28234e13c396946c0fc07d7d83b5d78b13b8776186f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "d250adb24547f2cf0f63901c48ddf360ee60429893dfe88ad28c3b217c0208d0:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "35:59:4. Open a PR. Sign the CLA via the [signing form](FORM_URL) on your first PR",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:FORM_URL"
+          },
+          {
+            "id": "ff213e50777251ab4e5b700ac3951bd14c095e7ed082a2e0b23f38805c73c724:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "0:28:[SECURITY.md](./SECURITY.md).",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:SECURITY.md"
+          },
+          {
+            "id": "661e83c526f72f9fa4d0834c45f5457212f5a7d3cd873023d11edf7d7770059f:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "0:24:[signing form](FORM_URL) — it takes a minute, and the signature carries over to",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:FORM_URL"
+          },
+          {
+            "id": "48bf7702560501869771af8819b2b221964d5ef759d007a1fe8dd968ea803979:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "32:74:Be kind. Assume good faith. See [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:CODE_OF_CONDUCT.md"
+          }
+        ],
+        "failures": []
+      },
+      "accepted": [
+        "48bf7702560501869771af8819b2b221964d5ef759d007a1fe8dd968ea803979:0",
+        "661e83c526f72f9fa4d0834c45f5457212f5a7d3cd873023d11edf7d7770059f:0",
+        "d250adb24547f2cf0f63901c48ddf360ee60429893dfe88ad28c3b217c0208d0:0",
+        "ff213e50777251ab4e5b700ac3951bd14c095e7ed082a2e0b23f38805c73c724:0"
+      ]
+    },
+    "LICENSING.md": {
+      "version": 1,
+      "revision": {
+        "document": {
+          "namespace": "path",
+          "id": "LICENSING.md"
+        },
+        "snapshot": "4adae4f0ba633b6ddf668cb9e3e1ee492a97e49da8332890490153153decf293",
+        "representation": "4adae4f0ba633b6ddf668cb9e3e1ee492a97e49da8332890490153153decf293:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "evaluations": [
+          {
+            "check": "18:abs/known-rule-ids-",
+            "semantics": "file-set-rule-v1:366b26ae7494d1837cd490cc30d6ce44ad4d73bc3067dceb16cf5bb7f1e6baf0",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "21:abs/known-dom-markers-",
+            "semantics": "file-set-rule-v1:ac703809430c17e1376798b8bb16bd55041c4cf9d5f0257e403fc198cce8b313",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "28:omnicaliber/references-exist+missing",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "28:omnicaliber/references-exist-",
+            "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/suppression-reason-",
+            "semantics": "rule-definition-v2:3d73730b07888cc98bc28c8e608f5a7b1e50e197b8fc17974b010c5a412670bb",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "30:omnicaliber/unused-suppression-",
+            "semantics": "rule-definition-v2:f3a77e0915406340abbe1f46a224f5c518b6e2864241aead7b9c0730f38fa120",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "40:omnicaliber/front-matter-truncated-value-",
+            "semantics": "rule-definition-v2:98ca011c0db55ed9c2193480822ce92950a37f251ed39051b0e7ba3a49aeaf84",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          },
+          {
+            "check": "41:omnicaliber/link-text-matches-destination-",
+            "semantics": "rule-definition-v2:a8f1740f91a70e010850d28234e13c396946c0fc07d7d83b5d78b13b8776186f",
+            "extraction": "source-lines-v1",
+            "scope": "source",
+            "complete": true,
+            "absence_complete": true
+          }
+        ],
+        "occurrences": [
+          {
+            "id": "9e9d1dca729d5cb213a3c26ed0d39c71eb18519d58092360f7260f6bc496be79:0",
+            "evaluation": {
+              "check": "28:omnicaliber/references-exist+missing",
+              "semantics": "rule-definition-v2:05920ae8dd44901b14371d678e2d2fb39e31f525b2cc633bb31bebabf8eea67f",
+              "extraction": "source-lines-v1",
+              "scope": "source",
+              "complete": true,
+              "absence_complete": true
+            },
+            "anchors": [
+              {
+                "role": "primary",
+                "story": "source",
+                "text": "0:20:[CLA form](FORM_URL) — see [CONTRIBUTING.md](./CONTRIBUTING.md) for details.",
+                "occurrences": 1
+              }
+            ],
+            "positions": [],
+            "locations": [],
+            "message": "reference target does not exist: local:FORM_URL"
+          }
+        ],
+        "failures": []
+      },
+      "accepted": [
+        "9e9d1dca729d5cb213a3c26ed0d39c71eb18519d58092360f7260f6bc496be79:0"
+      ]
+    }
+  }
+}

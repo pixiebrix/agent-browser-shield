@@ -169,3 +169,34 @@ repos:
     hooks:
       - id: actionlint
         name: Lint GitHub Actions workflows
+
+  # Cross-file consistency checks (tools/omnicaliber/README.md). One run covers
+  # the whole repository: it is fast here, and a renamed heading or a deleted
+  # file breaks links in files that the commit doesn't touch.
+  # `rev` and the worker version in tools/omnicaliber/rules.py move together.
+  - repo: https://github.com/omnicaliber/omnicaliber-pre-commit
+    rev: v0.12.0
+    hooks:
+      - id: omnicaliber
+        name: OmniCaliber (cross-file consistency)
+        # The default entry's --pre-commit doesn't accept a directory.
+        entry: omnicaliber check --force-exclude
+        args:
+          - --no-env-file
+          - --baseline
+          - tools/omnicaliber/baseline.json
+          - --error-on
+          - unmatched-override
+          - .
+        # The rules are a uv script; CI's pre-commit job has no uv of its own.
+        additional_dependencies: ["uv==0.12.10"]
+        pass_filenames: false
+        always_run: true
+      - id: omnicaliber
+        alias: omnicaliber-rule-tests
+        name: OmniCaliber (rule tests)
+        entry: omnicaliber plugin test-suite
+        args: [tools/omnicaliber/rules.cases.json]
+        additional_dependencies: ["uv==0.12.10"]
+        files: ^(omnicaliber\.json5|tools/omnicaliber/.*)$
+        pass_filenames: false

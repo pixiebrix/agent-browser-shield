@@ -240,7 +240,8 @@ toggled rules in the Options UI keep their preferences. The typical target is
 short-lived browser instances (e.g. browserbase containers) where storage starts
 empty each session.
 
-See [Rules](/rules/) for the full list of rule ids and what each does.
+See [Rules](/agent-browser-shield/rules/) for the full list of rule ids and what
+each does.
 
 ## Iterating
 

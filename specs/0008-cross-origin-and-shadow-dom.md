@@ -172,8 +172,8 @@ couldn't see.
 
 - FR-1: `extension/src/lib/shadow-roots.ts`,
   `extension/src/lib/shadow-root-probe-source.ts`,
-  `extension/src/lib/shadow-root-probe-registration.ts`,
-  `extension/src/shadow-root-probe.ts`.
+  `extension/src/lib/page-world-hook.ts`,
+  `extension/src/lib/page-world-hooks.ts`, `extension/src/shadow-root-probe.ts`.
 - FR-2: `extension/src/lib/shadow-stylesheets.ts`.
 - FR-3, FR-4, FR-5, FR-6: `extension/src/rules/closed-shadow-root-annotate.ts`,
   `extension/src/rules/__tests__/closed-shadow-root-annotate.test.ts`.
@@ -182,8 +182,8 @@ couldn't see.
   `extension/src/rules/__tests__/cross-origin-frame-redact.property.test.ts`.
 - FR-9, FR-10, FR-11: `extension/src/rules/webdriver-probe-annotate.ts`,
   `extension/src/lib/webdriver-probe-source.ts`,
-  `extension/src/lib/webdriver-probe-registration.ts`,
-  `extension/src/webdriver-probe.ts`,
+  `extension/src/lib/page-world-hook.ts`,
+  `extension/src/lib/page-world-hooks.ts`, `extension/src/webdriver-probe.ts`,
   `extension/src/rules/__tests__/webdriver-probe-annotate.test.ts`.
 
 ## Future work

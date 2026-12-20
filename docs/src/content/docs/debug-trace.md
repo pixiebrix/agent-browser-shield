@@ -34,10 +34,10 @@ Two paths, depending on how the extension was installed:
 
 - **Build-time default** — pass `debugTrace: true` in your overrides file when
   running `bun run build --defaults <file>`. See the
-  [`debugTrace`](/agent-browser-shield/install/#build-time-defaults) bullet on
-  Install. Right for CDP-driven harnesses (Browserbase, Hermes, browser-use,
-  OpenClaw) that ship the extension with the recorder always on so no human has
-  to flip a toggle per session.
+  [`debugTrace`](/agent-browser-shield/install/#customizing-defaults-at-build-time)
+  bullet on Install. Right for CDP-driven harnesses (Browserbase, Hermes,
+  browser-use, OpenClaw) that ship the extension with the recorder always on so
+  no human has to flip a toggle per session.
 - **Popup toggle** — open the extension popup and flip **Debug trace**. Right
   for Chrome Web Store installs where the user enables tracing on demand. The
   toggle persists in `chrome.storage` for the profile. Pages already open when

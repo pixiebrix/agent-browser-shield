@@ -18,8 +18,8 @@ which is the authoritative source for behavior. Initial enabled/disabled state
 for each rule lives in
 [`extension/src/rules/rule-metadata.ts`](https://github.com/pixiebrix/agent-browser-shield/blob/main/extension/src/rules/rule-metadata.ts).
 If this page disagrees with either, trust the source. The
-[Install page](/install/#customizing-defaults-at-build-time) covers how to
-override defaults at build time without forking the repo.
+[Install page](/agent-browser-shield/install/#customizing-defaults-at-build-time)
+covers how to override defaults at build time without forking the repo.
 
 Numbered citations like [[1]](#ref-greshake-2023) link to the
 [References](#references) section at the bottom.
