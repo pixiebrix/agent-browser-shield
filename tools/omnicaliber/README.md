@@ -20,11 +20,15 @@ pre-commit run omnicaliber-rule-tests --all-files  # test the abs/* rules
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `abs/rule-catalog-parity`                   | `RULE_DEFAULTS`, the rule list in the config skill, and the docs Rules page: the same rules and the same defaults. Docs headings match the groups in `rule-groups.ts`              |
 | `abs/site-rule-types-parity`                | `SITE_DATA_RULE_IDS` and *Rule types* in the site-rules skill                                                                                                                      |
-| `abs/known-rule-ids`                        | Rule IDs named in docs, skills, and specs exist                                                                                                                                    |
+| `abs/known-rule-ids`                        | Rule IDs in inline code and JSON keys in docs, skills, and specs exist |
 | `abs/known-dom-markers`                     | `data-abs-*` attributes named in docs, skills, and specs are declared in `dom-markers.ts`                                                                                          |
 | `abs/adr-index-parity`                      | The index in `decisions/README.md` lists every record with its status                                                                                                              |
 | `omnicaliber/references-exist`              | Links, heading anchors, docs-site routes, and `ADR-NNNN` mentions resolve. So do repository paths in inline code, except in `decisions/`, where accepted records describe the past |
 | `omnicaliber/link-text-matches-destination` | A link labeled `ADR-NNNN` opens that record                                                                                                                                        |
+
+The checks read the working tree, including files that Git doesn't track yet. A
+broken link in an untracked note fails locally, and a link to a file that you
+forgot to `git add` fails only in CI.
 
 A rule that can't read one of its files stops the run with exit code 2. It never
 passes by accident.

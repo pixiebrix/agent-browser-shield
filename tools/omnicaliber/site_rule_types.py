@@ -3,9 +3,11 @@
 
 import re
 
-from common import markdown_section
+from common import markdown_section, string_list
 from omnicaliber_worker import Incomplete
 
+SKILL_ENTRY = re.compile(r"^- \*\*`([a-z0-9-]+)`\*\*", re.MULTILINE)
+BULLET = re.compile(r"^- ", re.MULTILINE)
 SCHEMA = re.compile(
     r"^export const SITE_DATA_RULE_IDS = \[(.*?)\] as const;", re.DOTALL | re.MULTILINE
 )
@@ -16,13 +18,15 @@ def collect_site_rule_types(member, _options):
     source = member.source
     if member.set == "schema":
         block = SCHEMA.search(source)
-        section, entry = block and block.span(1), r'"([^"]+)"'
+        entries = string_list(source, *block.span(1)) if block else None
     else:
-        section, entry = markdown_section(source, "## Rule types"), r"^- \*\*`([a-z0-9-]+)`\*\*"
-    entries = list(re.compile(entry, re.MULTILINE).finditer(source, *section)) if section else []
+        section = markdown_section(source, "## Rule types")
+        entries = list(SKILL_ENTRY.finditer(source, *section)) if section else []
+        if section and len(entries) != len(BULLET.findall(source, *section)):
+            entries = None
     if not entries:
-        yield Incomplete("Could not find the list of rule types.")
-    for match in entries:
+        yield Incomplete("Could not read the list of rule types.")
+    for match in entries or []:
         yield member.source_fact(*match.span(1), match[1])
 
 

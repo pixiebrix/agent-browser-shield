@@ -107,7 +107,7 @@ for the build-time workflow.
   `[abs: drip-pricing fee]` to order-summary lines that carry a mandatory fee.
   The line itself stays
 - `form-prefill-annotate` — on checkout-like URLs, prepend
-  `[abs: pre-populated …]` to form controls that arrive with a default value.
+  an `[abs: …]` note to form controls that arrive with a default value.
   The value itself is unchanged
 - `hidden-affiliate-sanitize` — on checkout-like URLs, clear affiliate, UTM, and
   referral values in hidden inputs; the inputs stay

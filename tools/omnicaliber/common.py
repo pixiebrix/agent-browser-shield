@@ -7,6 +7,8 @@ import re
 DEFAULTS = re.compile(
     r"^export const RULE_DEFAULTS = \{\n(.*?)^\} as const", re.DOTALL | re.MULTILINE
 )
+COMMENTS = r"(?:\s|//[^\n]*\n)*"
+LIST_ITEM = re.compile(rf'{COMMENTS}"([^"\n]+)"\s*(?:,|(?={COMMENTS}\Z))')
 DEFAULT = re.compile(r'^ *"([a-z0-9-]+)": (true|false),$', re.MULTILINE)
 
 
@@ -23,6 +25,17 @@ def rule_defaults(source):
     ):
         return None
     return [(entry.span(1), entry[1], entry[2] == "true") for entry in entries]
+
+
+def string_list(source, start, end):
+    """Return the matches for a list's strings, or None if it holds anything else."""
+    items = []
+    position = start
+    while item := LIST_ITEM.match(source, position, end):
+        items.append(item)
+        position = item.end()
+    rest = re.compile(COMMENTS).fullmatch(source, position, end)
+    return items if items and rest else None
 
 
 def markdown_section(source, heading):

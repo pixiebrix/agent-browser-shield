@@ -6,9 +6,10 @@ import re
 from common import rule_defaults
 from omnicaliber_worker import Incomplete
 
-# The verbs of ADR-0002, plus the two suffixes that predate or sit outside it.
+# An ID in inline code, a data-abs-rule selector, or a JSON key. The suffixes are the
+# verbs of ADR-0002, plus the two that predate or sit outside it.
 RULE_ID = re.compile(
-    r'(?:`|data-abs-rule=")(?!abs-)'
+    r'(?:`|data-abs-rule="|"(?=[a-z0-9-]+":))(?!abs-)'
     r"([a-z0-9]+(?:-[a-z0-9]+)*-(?:annotate|hide|redact|sanitize|strip|helper|flag))"
     r'(?:`|")'
 )

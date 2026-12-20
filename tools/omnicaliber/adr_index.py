@@ -10,6 +10,15 @@ ROW = re.compile(
     r"^\| \[\d{4}\]\(\./(?P<file>[^)]+)\) *\|.*\| *(?P<status>[^|]+?) *\|$", re.MULTILINE
 )
 
+LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+NOTE = re.compile(r" \((?!.*superseded by).*\)$")
+
+
+def same_status(index, record):
+    """Compare without case, links, and a note such as "(supersedes the earlier design)"."""
+    index, record = (LINK.sub(r"\1", status).lower() for status in (index, record))
+    return record in (index, NOTE.sub("", index))
+
 
 def collect_adr_index(member, _options):
     member.declare_dependencies({})
@@ -36,8 +45,7 @@ def compare_adr_index(sets, _options):
         row = index.get(file)
         if row is None:
             yield record.finding(f"{file} is missing from the index in decisions/README.md.")
-        # A row can add a note after the status.
-        elif not row.value[1].lower().startswith(status.lower()):
+        elif not same_status(row.value[1], status):
             yield row.finding(
                 f"The index says {row.value[1]!r} and the record says {status!r}.",
                 related=[record],
