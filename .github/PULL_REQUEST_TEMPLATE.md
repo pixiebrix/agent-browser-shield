@@ -23,4 +23,4 @@ suite — list here only what CI can't catch. -->
 
 - [ ] I signed off my commits (`git commit -s`) to agree to the
   [PixieBrix Contributor License Agreement](../.github/CLA.md). Not needed for
-  PixieBrix employees.
+  PixieBrix employees who push to this repository.

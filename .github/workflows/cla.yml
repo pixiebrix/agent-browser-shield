@@ -13,11 +13,10 @@ concurrency:
 jobs:
   sign-off:
     name: Commits are signed off
-    # PixieBrix members contribute under their employment terms. GitHub reports a
-    # member whose membership is private as a contributor, so they sign off too.
-    if: >-
-      github.event.pull_request.user.login != 'dependabot[bot]' &&
-      !contains(fromJSON('["OWNER", "MEMBER"]'), github.event.pull_request.author_association)
+    # Only people with write access can push a branch to this repository, and they
+    # contribute under their employment terms. `author_association` can't tell
+    # them apart: GitHub reports a private organization member as a contributor.
+    if: github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1

@@ -158,7 +158,7 @@ git commit -s
 In this repository, the line means that you agree to the CLA, not only to the
 Developer Certificate of Origin that other projects use it for. If you forgot
 it, run `git rebase --signoff origin/main` and force-push your branch. PixieBrix
-employees don't need to sign off.
+employees who push branches to this repository don't need to sign off.
 
 If your employer owns the IP you create on the clock, please get them to
 authorize your contribution (or sign a corporate CLA) before submitting.

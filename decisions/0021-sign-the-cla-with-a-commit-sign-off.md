@@ -37,8 +37,10 @@ changes how contributors sign, not what they agree to. ADR-0001 still applies.
 
 ### Confirmation
 
-The *CLA sign-off* workflow checks each commit in a pull request from outside
-PixieBrix. It skips organization members and Dependabot.
+The *CLA sign-off* workflow checks each commit in a pull request from a fork. It
+skips branches in this repository, because only PixieBrix employees and
+Dependabot can push them. If someone outside PixieBrix gets write access, they
+must agree to the CLA first.
 
 ## Pros and Cons of the Options
 
