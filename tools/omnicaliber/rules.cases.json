@@ -695,7 +695,7 @@
     },
     {
       "rule": "abs/rule-catalog-parity",
-      "name": "a spread in a group stops the check",
+      "name": "a spread in a group's rule list stops the check",
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
@@ -704,6 +704,36 @@
         {
           "path": "extension/src/lib/rule-groups.ts",
           "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\", ...MORE],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+        },
+        {
+          "path": "skills/agent-browser-shield-config/SKILL.md",
+          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+        },
+        {
+          "path": "docs/src/content/docs/rules.md",
+          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+        }
+      ],
+      "expect": [],
+      "stop": {
+        "rule": "abs/rule-catalog-parity",
+        "status": "incomplete",
+        "set": "groups",
+        "member": "extension/src/lib/rule-groups.ts",
+        "reason_contains": "Could not read every rule"
+      }
+    },
+    {
+      "rule": "abs/rule-catalog-parity",
+      "name": "a spread among the fields of a group stops the check",
+      "files": [
+        {
+          "path": "extension/src/rules/rule-metadata.ts",
+          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+        },
+        {
+          "path": "extension/src/lib/rule-groups.ts",
+          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ...OVERRIDES,\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",

@@ -193,6 +193,6 @@ cached.
 | One Markdown file | 0.21 s | 0.25 s |
 | Rule tests        |  3.3 s |  2.9 s |
 
-The rule tests grew from 22 cases in the first measurement to 35. The
+The rule tests grew from 22 cases in the first measurement to 36. The
 whole-repository run is fast enough for every commit, so we don't need a
 changed-files hook.

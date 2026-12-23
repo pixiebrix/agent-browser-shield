@@ -28,7 +28,8 @@ def rule_groups(member):
         label = literal(fields.get("label"), "string")
         rules = fields.get("ruleIds")
         rules = strings(children.get(rules.id, [])) if rules else None
-        if label is None or rules is None:
+        # A field without a key is a spread, which can replace the label.
+        if None in fields or label is None or rules is None:
             return None
         entries += [(part, rule, label) for part, rule in rules]
     return entries
