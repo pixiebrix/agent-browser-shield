@@ -19,6 +19,25 @@
         ],
       },
     },
+    // The overrides turn this on. Each one sets the sections of its documents.
+    "omnicaliber/required-sections": {
+      enabled: false,
+      severity: "error",
+      options: {
+        level: 2,
+        require_body: true,
+        names: [
+          "Purpose",
+          "Problem",
+          "User stories",
+          "Functional requirements",
+          "Non-functional requirements",
+          "Current implementation",
+          "Future work",
+          "Related",
+        ],
+      },
+    },
     "abs/rule-catalog-parity": {
       sets: {
         catalog: { files: ["extension/src/rules/rule-metadata.ts"] },
@@ -58,6 +77,33 @@
     },
   },
   overrides: [
+    {
+      files: ["specs/[0-9][0-9][0-9][0-9]-*.md"],
+      rules: { "omnicaliber/required-sections": { enabled: true } },
+    },
+    {
+      // The cross-cutting requirements have their own sections.
+      files: ["specs/0014-non-functional-requirements.md"],
+      rules: { "omnicaliber/required-sections": { enabled: false } },
+    },
+    {
+      files: ["decisions/[0-9][0-9][0-9][0-9]-*.md"],
+      rules: {
+        "omnicaliber/required-sections": {
+          enabled: true,
+          options: {
+            level: 2,
+            require_body: true,
+            names: [
+              "Context and Problem Statement",
+              "Considered Options",
+              "Decision Outcome",
+              "More Information",
+            ],
+          },
+        },
+      },
+    },
     {
       // Placeholder links that the author of a new spec replaces.
       files: ["specs/_template.md"],

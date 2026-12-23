@@ -3,11 +3,9 @@
 
 import re
 
-from common import markdown_section, rule_defaults, string_list
+from common import declared_literal, literal, markdown_section, rule_defaults, strings
 from omnicaliber_worker import Incomplete
 
-GROUP = re.compile(r'label: "([^"]+)",\s*ruleIds: \[(.*?)\]', re.DOTALL)
-GROUP_LIST = re.compile(r"\bruleIds: (?!readonly\b)")
 OFF_MARKER = re.compile(r"\*\*(?:experimental, )?off by default\.\*\*")
 OFF_WORDING = re.compile(r"\b(?:off|disabled) by default\b")
 SKILL_ENTRY = re.compile(r"^- `([a-z0-9-]+)` — (.*?)(?=^- |\Z)", re.DOTALL | re.MULTILINE)
@@ -18,19 +16,36 @@ DOCS_LINE = re.compile(
 COPIES = {"skill": "the agent-browser-shield-config skill", "docs": "the docs Rules page"}
 
 
+def rule_groups(member):
+    """Return [(part, rule, group label)] from rule-groups.ts, or None."""
+    declared = declared_literal(member, "RULE_GROUPS", "array")
+    if declared is None:
+        return None
+    root, children = declared
+    entries = []
+    for group in children.get(root.id, []):
+        fields = {field.key: field for field in children.get(group.id, [])}
+        label = literal(fields.get("label"), "string")
+        rules = fields.get("ruleIds")
+        rules = strings(children.get(rules.id, [])) if rules else None
+        if label is None or rules is None:
+            return None
+        entries += [(part, rule, label) for part, rule in rules]
+    return entries
+
+
 def collect_catalog(member, _options):
     member.declare_dependencies({})
+    if member.set in ("catalog", "groups"):
+        entries = rule_defaults(member) if member.set == "catalog" else rule_groups(member)
+        if not entries:
+            yield Incomplete("Could not read every rule in this file.")
+        for part, rule, value in entries or []:
+            yield member.declaration_fact(part.evidence, [rule, value])
+        return
     source = member.source
     facts = []
-    if member.set == "catalog":
-        facts = [(span, [rule, on]) for span, rule, on in rule_defaults(source) or []]
-    elif member.set == "groups":
-        groups = [
-            (group[1], string_list(source, *group.span(2))) for group in GROUP.finditer(source)
-        ]
-        if len(groups) == len(GROUP_LIST.findall(source)) and all(rules for _, rules in groups):
-            facts = [(rule.span(1), [rule[1], label]) for label, rules in groups for rule in rules]
-    elif member.set == "skill":
+    if member.set == "skill":
         section = markdown_section(source, "## Rule IDs")
         for entry in SKILL_ENTRY.finditer(source, *section) if section else ():
             text = " ".join(entry[2].split()).lower()

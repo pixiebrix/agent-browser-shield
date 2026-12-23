@@ -4,38 +4,46 @@
 
 import re
 
-DEFAULTS = re.compile(
-    r"^export const RULE_DEFAULTS = \{\n(.*?)^\} as const", re.DOTALL | re.MULTILINE
-)
-COMMENTS = r"(?:\s|//[^\n]*\n)*"
-LIST_ITEM = re.compile(rf'{COMMENTS}"([^"\n]+)"\s*(?:,|(?={COMMENTS}\Z))')
-DEFAULT = re.compile(r'^ *"([a-z0-9-]+)": (true|false),$', re.MULTILINE)
 
+def declared_literal(member, name, kind):
+    """Return the literal's (root, children) if `name` is declared once as a `kind`.
 
-def rule_defaults(source):
-    """Return [(span of the id, id, is on by default)] from rule-metadata.ts."""
-    block = DEFAULTS.search(source)
-    if block is None:
+    `children` maps the id of an array or object to its direct members.
+    """
+    found = [item for item in member.declarations.declarations if item.name == name]
+    if len(found) != 1 or not found[0].parts or found[0].parts[0].kind != kind:
         return None
-    entries = list(DEFAULT.finditer(source, *block.span(1)))
-    lines = [line.strip() for line in block[1].splitlines()]
-    # An entry in a shape that DEFAULT misses must stop the check, not drop out of it.
-    if not entries or len(entries) != sum(
-        bool(line) and not line.startswith("//") for line in lines
-    ):
+    root, *parts = found[0].parts
+    children = {}
+    for part in parts:
+        children.setdefault(part.parent, []).append(part)
+    return root, children
+
+
+def literal(part, kind):
+    """Return the value of a leaf of this kind, or None."""
+    if part is None or part.value is None or part.value.kind != kind:
         return None
-    return [(entry.span(1), entry[1], entry[2] == "true") for entry in entries]
+    return part.value.value
 
 
-def string_list(source, start, end):
-    """Return the matches for a list's strings, or None if it holds anything else."""
-    items = []
-    position = start
-    while item := LIST_ITEM.match(source, position, end):
-        items.append(item)
-        position = item.end()
-    rest = re.compile(COMMENTS).fullmatch(source, position, end)
-    return items if items and rest else None
+def strings(parts):
+    """Return [(part, string)], or None if the list is empty or holds anything else."""
+    items = [(part, literal(part, "string")) for part in parts]
+    return items if items and all(value is not None for _, value in items) else None
+
+
+def rule_defaults(member):
+    """Return [(part, id, is on by default)] from rule-metadata.ts."""
+    declared = declared_literal(member, "RULE_DEFAULTS", "object")
+    if declared is None:
+        return None
+    root, children = declared
+    entries = [(part, part.key, literal(part, "boolean")) for part in children.get(root.id, [])]
+    # An entry in another shape must stop the check, not drop out of it.
+    if not entries or any(rule is None or on is None for _, rule, on in entries):
+        return None
+    return entries
 
 
 def markdown_section(source, heading):

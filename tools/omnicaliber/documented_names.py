@@ -3,7 +3,7 @@
 
 import re
 
-from common import rule_defaults
+from common import literal, rule_defaults
 from omnicaliber_worker import Incomplete
 
 # An ID in inline code, a data-abs-rule selector, or a JSON key. The suffixes are the
@@ -13,7 +13,6 @@ RULE_ID = re.compile(
     r"([a-z0-9]+(?:-[a-z0-9]+)*-(?:annotate|hide|redact|sanitize|strip|helper|flag))"
     r'(?:`|")'
 )
-REGISTERED_MARKER = re.compile(r'"(data-abs-[a-z-]+)"')
 # A trailing `-*` documents a family of markers.
 MARKER = re.compile(r"(?<![\w-])(data-abs-[a-z-]*[a-z])(-\*)?")
 
@@ -21,11 +20,11 @@ MARKER = re.compile(r"(?<![\w-])(data-abs-[a-z-]*[a-z])(-\*)?")
 def collect_rule_ids(member, _options):
     member.declare_dependencies({})
     if member.set == "catalog":
-        defaults = rule_defaults(member.source)
+        defaults = rule_defaults(member)
         if defaults is None:
             yield Incomplete("Could not read RULE_DEFAULTS.")
-        for span, rule, _ in defaults or []:
-            yield member.source_fact(*span, rule)
+        for part, rule, _ in defaults or []:
+            yield member.declaration_fact(part.evidence, rule)
     else:
         for match in RULE_ID.finditer(member.source):
             yield member.source_fact(*match.span(1), match[1])
@@ -42,11 +41,15 @@ def compare_rule_ids(sets, _options):
 def collect_markers(member, _options):
     member.declare_dependencies({})
     if member.set == "registry":
-        markers = list(REGISTERED_MARKER.finditer(member.source))
+        markers = [
+            item
+            for item in member.declarations.declarations
+            if (literal(item, "string") or "").startswith("data-abs-")
+        ]
         if not markers:
             yield Incomplete("Could not find any markers.")
-        for match in markers:
-            yield member.source_fact(*match.span(1), match[1])
+        for marker in markers:
+            yield member.declaration_fact(marker.evidence, marker.value.value)
     else:
         for match in MARKER.finditer(member.source):
             yield member.source_fact(*match.span(), [match[1], bool(match[2])])
