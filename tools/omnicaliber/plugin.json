@@ -14,12 +14,12 @@
       "sets": {
         "catalog": {
           "requires": [
-            "source"
+            "declarations"
           ]
         },
         "groups": {
           "requires": [
-            "source"
+            "declarations"
           ]
         },
         "skill": {
@@ -47,7 +47,7 @@
       "sets": {
         "schema": {
           "requires": [
-            "source"
+            "declarations"
           ]
         },
         "skill": {
@@ -70,7 +70,7 @@
       "sets": {
         "catalog": {
           "requires": [
-            "source"
+            "declarations"
           ]
         },
         "documents": {
@@ -93,7 +93,7 @@
       "sets": {
         "registry": {
           "requires": [
-            "source"
+            "declarations"
           ]
         },
         "documents": {

@@ -3,31 +3,29 @@
 
 import re
 
-from common import markdown_section, string_list
+from common import declared_literal, markdown_section, strings
 from omnicaliber_worker import Incomplete
 
 SKILL_ENTRY = re.compile(r"^- \*\*`([a-z0-9-]+)`\*\*", re.MULTILINE)
 BULLET = re.compile(r"^- ", re.MULTILINE)
-SCHEMA = re.compile(
-    r"^export const SITE_DATA_RULE_IDS = \[(.*?)\] as const;", re.DOTALL | re.MULTILINE
-)
 
 
 def collect_site_rule_types(member, _options):
     member.declare_dependencies({})
-    source = member.source
     if member.set == "schema":
-        block = SCHEMA.search(source)
-        entries = string_list(source, *block.span(1)) if block else None
+        declared = declared_literal(member, "SITE_DATA_RULE_IDS", "array")
+        entries = strings(declared[1].get(declared[0].id, [])) if declared else None
+        facts = [member.declaration_fact(part.evidence, rule) for part, rule in entries or []]
     else:
+        source = member.source
         section = markdown_section(source, "## Rule types")
         entries = list(SKILL_ENTRY.finditer(source, *section)) if section else []
         if section and len(entries) != len(BULLET.findall(source, *section)):
-            entries = None
-    if not entries:
+            entries = []
+        facts = [member.source_fact(*entry.span(1), entry[1]) for entry in entries]
+    if not facts:
         yield Incomplete("Could not read the list of rule types.")
-    for match in entries or []:
-        yield member.source_fact(*match.span(1), match[1])
+    yield from facts
 
 
 def compare_site_rule_types(sets, _options):

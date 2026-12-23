@@ -79,7 +79,8 @@ resolve. It can also check a single file, such as a skill, a workflow, or a data
 file. It runs through pre-commit: `pre-commit run omnicaliber --all-files`.
 
 Pick the tool by what a check needs. Use ESLint when a rule needs the TypeScript
-syntax tree or type information, which OmniCaliber rules don't get. Don't repeat
+syntax tree or type information. From TypeScript files, OmniCaliber rules get
+only the source text and the literal values of top-level constants. Don't repeat
 a check that another linter already makes. See `tools/omnicaliber/README.md` for
 the checks and how to add one.
 
