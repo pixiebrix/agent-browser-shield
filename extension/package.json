@@ -87,7 +87,7 @@
     "stylelint-config-standard": "^41.1.0",
     "ts-jest": "^29",
     "type-fest": "^6.0.3",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "typescript-eslint": "8.75.0",
     "zod": "^4.6.7"
   }
