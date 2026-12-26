@@ -187,7 +187,7 @@ repos:
           - unmatched-override
           - .
         # The rules are a uv script; CI's pre-commit job has no uv of its own.
-        additional_dependencies: ["uv==0.12.10"]
+        additional_dependencies: ["uv==0.14.0"]
         pass_filenames: false
         always_run: true
       - id: omnicaliber
@@ -195,6 +195,6 @@ repos:
         name: OmniCaliber (rule tests)
         entry: omnicaliber plugin test-suite
         args: [tools/omnicaliber/rules.cases.json]
-        additional_dependencies: ["uv==0.12.10"]
+        additional_dependencies: ["uv==0.14.0"]
         files: ^(omnicaliber\.json5|tools/omnicaliber/.*)$
         pass_filenames: false
