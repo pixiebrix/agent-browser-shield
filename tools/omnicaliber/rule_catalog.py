@@ -21,13 +21,12 @@ def rule_groups(member):
     declared = declared_literal(member, "RULE_GROUPS", "array")
     if declared is None:
         return None
-    root, children = declared
     entries = []
-    for group in children.get(root.id, []):
-        fields = {field.key: field for field in children.get(group.id, [])}
+    for group in declared.children:
+        fields = {field.key: field for field in group.children}
         label = literal(fields.get("label"), "string")
         rules = fields.get("ruleIds")
-        rules = strings(children.get(rules.id, [])) if rules else None
+        rules = strings(rules.children) if rules else None
         # A field without a key is a spread, which can replace the label.
         if None in fields or label is None or rules is None:
             return None
@@ -42,7 +41,7 @@ def collect_catalog(member, _options):
         if not entries:
             yield Incomplete("Could not read every rule in this file.")
         for part, rule, value in entries or []:
-            yield member.declaration_fact(part.evidence, [rule, value])
+            yield member.declaration_fact(part.key_evidence or part.evidence, [rule, value])
         return
     source = member.source
     facts = []

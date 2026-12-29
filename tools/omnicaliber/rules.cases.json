@@ -10,34 +10,34 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": []
     },
     {
       "rule": "abs/rule-catalog-parity",
-      "name": "missing from the skill",
+      "name": "rule missing from the config skill",
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
@@ -45,14 +45,14 @@
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [
         {
           "finding": "abs/rule-catalog-parity",
           "path": "extension/src/rules/rule-metadata.ts",
-          "substring": "true",
+          "substring": "\"ads-hide\"",
           "message": "ads-hide is missing from the agent-browser-shield-config skill."
         }
       ]
@@ -63,15 +63,15 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
@@ -82,7 +82,7 @@
         {
           "finding": "abs/rule-catalog-parity",
           "path": "extension/src/rules/rule-metadata.ts",
-          "substring": "true",
+          "substring": "\"ads-hide\"",
           "message": "ads-hide is missing from the docs Rules page."
         }
       ]
@@ -97,15 +97,15 @@
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [
@@ -133,15 +133,15 @@
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [
@@ -165,15 +165,15 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
@@ -199,15 +199,15 @@
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -229,15 +229,15 @@
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -259,15 +259,15 @@
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -285,15 +285,15 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
@@ -315,11 +315,11 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
@@ -327,7 +327,7 @@
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -356,7 +356,7 @@
     },
     {
       "rule": "abs/site-rule-types-parity",
-      "name": "missing from the skill",
+      "name": "type missing from the site-rules skill",
       "files": [
         {
           "path": "extension/data/site-rules.schema.ts",
@@ -426,7 +426,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "README.md",
@@ -445,7 +445,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "specs/0001-x.md",
@@ -639,7 +639,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
@@ -647,11 +647,11 @@
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -669,7 +669,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
@@ -677,11 +677,11 @@
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -699,7 +699,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
@@ -707,11 +707,11 @@
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -729,7 +729,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
@@ -737,11 +737,11 @@
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -759,11 +759,11 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
@@ -771,7 +771,7 @@
         },
         {
           "path": "docs/src/content/docs/rules.md",
-          "text": "## Ads\n\n### Hide Ads\n\n- **ID:** `ads-hide`\n- **Default:** on\n\n## Data\n\n### Mask PII\n\n- **ID:** `pii-redact`\n- **Default:** off (experimental)\n"
+          "fixture": "fixtures/rules-page.txt"
         }
       ],
       "expect": [],
@@ -789,15 +789,15 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "extension/src/lib/rule-groups.ts",
-          "text": "export const RULE_GROUPS: readonly RuleGroup[] = [\n  {\n    label: \"Ads\",\n    ruleIds: [\"ads-hide\"],\n  },\n  {\n    label: \"Data\",\n    ruleIds: [\n      \"pii-redact\",\n    ],\n  },\n];\n"
+          "fixture": "fixtures/groups.txt"
         },
         {
           "path": "skills/agent-browser-shield-config/SKILL.md",
-          "text": "# Config\n\n## Rule IDs\n\n- `ads-hide` — hide ads\n- `pii-redact` — **off by\n  default.** mask PII\n\n## Next\n\n- `not-a-rule` — ignored\n"
+          "fixture": "fixtures/config-skill.txt"
         },
         {
           "path": "docs/src/content/docs/rules.md",
@@ -863,7 +863,7 @@
       "files": [
         {
           "path": "extension/src/rules/rule-metadata.ts",
-          "text": "export const RULE_DEFAULTS = {\n  // A comment.\n  \"ads-hide\": true,\n  \"pii-redact\": false,\n} as const satisfies X;\n"
+          "fixture": "fixtures/defaults.txt"
         },
         {
           "path": "README.md",

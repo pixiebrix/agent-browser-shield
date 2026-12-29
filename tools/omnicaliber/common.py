@@ -6,18 +6,11 @@ import re
 
 
 def declared_literal(member, name, kind):
-    """Return the literal's (root, children) if `name` is declared once as a `kind`.
-
-    `children` maps the id of an array or object to its direct members.
-    """
+    """Return the root if the file declares one literal of this name and kind."""
     found = [item for item in member.declarations.declarations if item.name == name]
     if len(found) != 1 or not found[0].parts or found[0].parts[0].kind != kind:
         return None
-    root, *parts = found[0].parts
-    children = {}
-    for part in parts:
-        children.setdefault(part.parent, []).append(part)
-    return root, children
+    return found[0].parts[0]
 
 
 def literal(part, kind):
@@ -38,8 +31,7 @@ def rule_defaults(member):
     declared = declared_literal(member, "RULE_DEFAULTS", "object")
     if declared is None:
         return None
-    root, children = declared
-    entries = [(part, part.key, literal(part, "boolean")) for part in children.get(root.id, [])]
+    entries = [(part, part.key, literal(part, "boolean")) for part in declared.children]
     # An entry in another shape must stop the check, not drop out of it.
     if not entries or any(rule is None or on is None for _, rule, on in entries):
         return None
