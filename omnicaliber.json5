@@ -4,6 +4,18 @@
   project: "tools/omnicaliber/references.json",
   plugins: [{ manifest: "tools/omnicaliber/plugin.json", version: "1.0.0" }],
   rules: {
+    "omnicaliber/version-pins": {
+      enabled: true,
+      options: {
+        groups: [
+          [
+            ".pre-commit-config.yaml",
+            "tools/omnicaliber/rules.py",
+            "tools/omnicaliber/rules.py.lock",
+          ],
+        ],
+      },
+    },
     // House style uses em dashes.
     "omnicaliber/no-em-dash": { enabled: false },
     "omnicaliber/front-matter-truncated-value": { severity: "error" },

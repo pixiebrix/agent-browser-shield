@@ -5,6 +5,7 @@
   "command": [
     "uv",
     "run",
+    "--locked",
     "--script",
     "./rules.py"
   ],

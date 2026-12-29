@@ -14,7 +14,7 @@ def collect_site_rule_types(member, _options):
     member.declare_dependencies({})
     if member.set == "schema":
         declared = declared_literal(member, "SITE_DATA_RULE_IDS", "array")
-        entries = strings(declared[1].get(declared[0].id, [])) if declared else None
+        entries = strings(declared.children) if declared else None
         facts = [member.declaration_fact(part.evidence, rule) for part, rule in entries or []]
     else:
         source = member.source

@@ -1,0 +1,11 @@
+# Config
+
+## Rule IDs
+
+- `ads-hide` — hide ads
+- `pii-redact` — **off by
+  default.** mask PII
+
+## Next
+
+- `not-a-rule` — ignored

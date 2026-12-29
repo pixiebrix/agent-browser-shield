@@ -1,0 +1,12 @@
+export const RULE_GROUPS: readonly RuleGroup[] = [
+  {
+    label: "Ads",
+    ruleIds: ["ads-hide"],
+  },
+  {
+    label: "Data",
+    ruleIds: [
+      "pii-redact",
+    ],
+  },
+];

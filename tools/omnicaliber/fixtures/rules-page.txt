@@ -1,0 +1,13 @@
+## Ads
+
+### Hide Ads
+
+- **ID:** `ads-hide`
+- **Default:** on
+
+## Data
+
+### Mask PII
+
+- **ID:** `pii-redact`
+- **Default:** off (experimental)

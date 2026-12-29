@@ -24,7 +24,7 @@ def collect_rule_ids(member, _options):
         if defaults is None:
             yield Incomplete("Could not read RULE_DEFAULTS.")
         for part, rule, _ in defaults or []:
-            yield member.declaration_fact(part.evidence, rule)
+            yield member.declaration_fact(part.key_evidence or part.evidence, rule)
     else:
         for match in RULE_ID.finditer(member.source):
             yield member.source_fact(*match.span(1), match[1])

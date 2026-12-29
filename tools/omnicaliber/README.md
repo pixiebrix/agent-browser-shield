@@ -18,6 +18,7 @@ pre-commit run omnicaliber-rule-tests --all-files  # test the abs/* rules
 
 | Rule                                        | What must agree                                                                                                                                                                    |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `omnicaliber/version-pins`                  | The pre-commit installer, Python worker dependency and resolved script lock agree                                                                                                  |
 | `abs/rule-catalog-parity`                   | `RULE_DEFAULTS`, the rule list in the config skill, and the docs Rules page: the same rules and the same defaults. Docs headings match the groups in `rule-groups.ts`              |
 | `abs/site-rule-types-parity`                | `SITE_DATA_RULE_IDS` and *Rule types* in the site-rules skill                                                                                                                      |
 | `abs/known-rule-ids`                        | Rule IDs in inline code and JSON keys in docs, skills, and specs exist                                                                                                             |
@@ -44,7 +45,9 @@ passes by accident.
   TypeScript.
 - `rules.cases.json` holds the rule tests. Add a passing case and a failing case
   for each behavior. The cases share one worker process (`reuse_workers`), so a
-  rule must not keep state between requests.
+  rule must not keep state between requests. Keep case names unique for
+  `--case`. Use `fixture` for shared files in `fixtures/`. Fixture paths are
+  relative to the suite.
 - `references.json` configures links and paths.
 
 To accept a finding in one place, add a suppression comment with a reason.
@@ -53,7 +56,8 @@ To accept a finding in one place, add a suppression comment with a reason.
 
 Change `rev` in `.pre-commit-config.yaml` and the `omnicaliber-worker` version
 in `rules.py` together, then run `uv lock --script tools/omnicaliber/rules.py`.
-Dependabot changes only `rev`. The rules need worker 0.14.0 or later.
+Dependabot changes only `rev`. The worker runs with `--locked` so a check cannot
+silently refresh a stale lock.
 
 Then read the release notes, and update [DOGFOOD.md](./DOGFOOD.md) with what we
 adopted, what we didn't and why, and any new problem.

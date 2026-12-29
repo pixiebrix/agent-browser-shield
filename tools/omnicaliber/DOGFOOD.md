@@ -1,5 +1,84 @@
 # OmniCaliber dogfood report
 
+## 0.17.0 through 0.21.0
+
+On 2026-12-29 we upgraded from 0.16.0 to 0.21.0 on Apple silicon running macOS.
+We changed only the installer, worker and script lock first. Both versions
+exited 0 with no findings on the uncached repository check and passed all 36
+plugin cases.
+
+### What we kept
+
+I'd miss `omnicaliber/version-pins` most. Dependabot updates the hook alone.
+Changing just the hook to v0.22.0 in a scratch copy made the check exit 1 and
+point to all three pins. Restoring the hook and copying back the 0.16.0 lock
+gave exit 1 on the lock alone. The whole run exited 2 and explained both the
+mismatch and the worker failure. We added `--locked` to the worker command so uv
+leaves the evidence intact. We compared the lock byte for byte. Removing it also
+stopped the check.
+
+Two tests now require the finding to quote the missing rule's name. With
+`part.key_evidence` they show `"ads-hide"` where we used to get `true`.
+`part.children` let us delete the code that grouped parts by parent.
+`plugin preview-declarations` showed the key IDs and confirmed that object and
+array spreads now both have kind `spread`.
+
+Four shared fixtures replace 55 escaped strings. Changing a key in the shared
+defaults made the focused "every copy agrees" test fail and quote the changed
+key. Restoring it gave us 36 passing cases again.
+
+### Friction and requests
+
+- **Case selection.** Run `plugin test-suite --case "missing from the skill"` on
+  one suite with two rules that use that case name. The error lists both rules,
+  then suggests "Pass one suite or rename duplicate cases." We already passed
+  one suite. Passing the full line from `--list` gives "no case named" and sends
+  us back to `--list`. We renamed the cases. Let us select a rule alongside
+  `--case`, or accept the full name printed by `--list`.
+- **Release docs still lag.** The pre-commit and Python guides at the v0.21.0
+  tag both use 0.20.0. We got the current pins from the release notes.
+- **Empty comparisons.** With two patterns that match nothing, `name-sets`
+  exited 0 silently. That's documented and useful for optional lists. Setting
+  `require_match` on both sides gave exit 2 and named both empty selections.
+  Please show that setting in the first registry example.
+- **Earlier requests.** The version check catches drift, though we still edit
+  both pins. With worker 0.13.0 the new hint names the missing API and CLI
+  version and suggests refreshing the lock. It says "Worker version unknown",
+  but the pin finding supplies it. A missing executable now gets one summary
+  followed by a line per set. We still supply uv in the hook. `pack try adr@1`
+  now exits 2 on the wrong directory. With
+  `--records decisions --section "Decision Outcome"` it still prints 58,892
+  bytes of JSON. I'd like a text summary.
+- **Still open in the docs.** Paragraph suppressions and section order. We still
+  use paired directives and accept sections in any order. Two other requests
+  remain open. Adding an unmatched `optional/*.ts` pattern to a populated test
+  set failed the case (exit 1). Omitting `level` from the ADR override failed
+  validation (exit 2) even though the base rule sets it.
+
+### What we left out
+
+With `check --rule-coverage`, `name-sets` counted 39 keys in the TypeScript
+catalog and 39 IDs in the skill when we named only the catalog. That answers our
+earlier request for set equality. Our rule also checks duplicate entries,
+defaults and group headings. The simpler site rule needs a selector for items in
+a named TypeScript array, including a way to stop on a spread. `items_at` takes
+a JSON Pointer in JSON or YAML. A regex would lose that safeguard. We kept the
+Python checks. They also handle marker families and ADR statuses.
+
+We planned a glossary check on four invented sentences about hide and redact.
+The plan grouped all four in one request. OpenRouter returned HTTP 401, so we
+got no scores and stopped. The accounting report estimated $0.000055692 for the
+attempt. We couldn't verify a charge. No paid checks run in hooks or CI.
+
+The ADR pack overlaps our section and link rules. We have no replacement field,
+shared constants across languages, route inventories to compare, or saved runs
+to diff. Our workers read declarations directly, so there's no separate view to
+preview or share. We kept the full local check. A changed-file run can miss
+links to a deleted file. We have no remote cache, browser bindings, media review
+or external fact checks in this workflow.
+
+## Earlier reports
+
 Feedback from using OmniCaliber in this repository. We set it up on 2026-12-19
 with 0.12.0 and went to 0.16.0 in one step on 2026-12-22, so this report also
 covers 0.13.0 to 0.15.0. Everything was observed on aarch64-apple-darwin with
