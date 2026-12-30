@@ -22,9 +22,10 @@ with every other check passing:
 - The install skill didn't list `debugTrace`, a key of the build's defaults
   file.
 
-We then made 16 breaking edits in scratch copies. A wrong name gave exit 1 in 13
-of them. A deleted file, a renamed file and a renamed helper function gave exit
-2\. We needed no Python for any of this.
+We then made 16 breaking edits in scratch copies, and all of them failed the
+check. A wrong name gave exit 1 in 13 cases. Deleting a file, renaming a file
+and renaming a helper function stopped the run with exit 2. We needed no Python
+for any of this.
 
 ### Bugs in 0.22.0
 
