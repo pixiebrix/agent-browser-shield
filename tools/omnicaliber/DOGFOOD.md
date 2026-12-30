@@ -9,8 +9,8 @@ didn't change (about 1.1 s for each, including `uvx` startup).
 
 ### What we adopted
 
-**`omnicaliber/name-sets`, with ten comparisons.** It has been available since
-0.18.0 and we had overlooked these pairs. The 0.22.0 example that compares
+**`omnicaliber/name-sets`, with eleven comparisons.** It has been available
+since 0.18.0 and we had overlooked these pairs. The 0.22.0 example that compares
 `.env.example` with code sent us looking. It found three problems on `main`,
 with every other check passing:
 
@@ -19,8 +19,9 @@ with every other check passing:
   `bun.lock`: 117 of 482 packages that we compared had another version. With
   1.3.14, none did.
 - Two scripts read `OPENROUTER_API_KEY`, and `env.sample` didn't mention it.
-- The install skill didn't list `debugTrace`, a key of the build's defaults
-  file.
+- Two lists of the keys in the build's defaults file each lacked one:
+  `debugTrace` in the install skill, and `placeholderAdaptivePalette` in the
+  root README.
 
 We then made 16 breaking edits in scratch copies, and all of them failed the
 check. A wrong name gave exit 1 in 13 cases. Deleting a file, renaming a file
@@ -57,14 +58,20 @@ for any of this.
 ### Requests
 
 - **Several peers for one side.** We compare the Bun version in CI with three
-  files, so the same `left` block appears three times. Our ten comparisons take
-  158 lines. Let `right` take a list, or let us name a selector and reuse it.
+  files, so the same `left` block appears three times. Our eleven comparisons
+  take 178 lines. Let `right` take a list, or let us name a selector and reuse
+  it.
 - **One finding for one wrong name.** Changing Bun in `.tool-versions` gave 8
   errors: one for the wrong version, and one for each of the 7 places in the
   workflows that have the right one. One finding with related locations would be
   easier to read.
 - **Stop after a rejected key.** Our glossary trial sent all 24 requests after
   the first one returned HTTP 401.
+- **Warn about a line that a pattern almost reads.** Our first version pattern
+  didn't allow quotes. One workflow with `bun-version: "1.1.38"` passed, because
+  the other workflows still satisfied `require_match`. A review caught it. We
+  now capture any value. An option for the expected number of matches, or for a
+  match in every file, would help.
 - **An array selector for TypeScript.** It would let us select the items of
   `RESERVED_KEYS`. We match the optional fields of an interface with a regular
   expression, and exempt one name that isn't a key.
