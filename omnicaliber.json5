@@ -16,6 +16,164 @@
         ],
       },
     },
+    "omnicaliber/name-sets": {
+      enabled: true,
+      options: {
+        // A run on a directory starts a comparison only from a file that
+        // discovery finds. It doesn't find .nvmrc, .python-version,
+        // .tool-versions or env.sample, so each one is paired with a file that
+        // it does find.
+        comparisons: [
+          // Runtime versions: CI is the reference.
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "node-version: '?([0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: ".nvmrc",
+              select: { pattern: "^([0-9]+)" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "node-version: '?([0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: ".tool-versions",
+              select: { pattern: "(?m)^nodejs ([0-9]+)" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "python-version: '?([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: ".python-version",
+              select: { pattern: "^([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "python-version: '?([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: ".tool-versions",
+              select: { pattern: "(?m)^python ([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "bun-version: ([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: ".tool-versions",
+              select: { pattern: "(?m)^bun ([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "bun-version: ([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: "extension/package.json",
+              select: { pattern: '"packageManager": "bun@([0-9]+\\.[0-9]+)' },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: ".github/workflows/*.yml",
+              select: { pattern: "bun-version: ([0-9]+\\.[0-9]+)" },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: "docs/package.json",
+              select: { pattern: '"packageManager": "bun@([0-9]+\\.[0-9]+)' },
+              require_match: true,
+            },
+          },
+          // Environment variables that the scripts read, and the sample .env.
+          {
+            left: {
+              file: "scripts/*.py",
+              select: {
+                pattern: '(?:environ\\.get|require_env|optional_env)\\(\\s*"([A-Z][A-Z0-9_]*)"',
+              },
+              require_match: true,
+            },
+            relation: "equal",
+            right: {
+              file: "env.sample",
+              select: { pattern: "(?m)^(?:# )?([A-Z][A-Z0-9_]*)=" },
+              require_match: true,
+            },
+          },
+          // Keys of the build's --defaults file that aren't rules.
+          {
+            left: {
+              file: "extension/scripts/load-default-overrides.ts",
+              select: { pattern: "(?m)^  ([A-Za-z]+)\\?: " },
+              require_match: true,
+              allow_extra: [
+                {
+                  name: "ruleOptionDefaults",
+                  reason: "A parameter of the loader, not a key of the file.",
+                },
+              ],
+            },
+            relation: "equal",
+            right: {
+              file: "docs/src/content/docs/install.md",
+              select: { pattern: "(?m)^ *- `([A-Za-z]+)` \\(" },
+              require_match: true,
+            },
+          },
+          {
+            left: {
+              file: "extension/scripts/load-default-overrides.ts",
+              select: { pattern: "(?m)^  ([A-Za-z]+)\\?: " },
+              require_match: true,
+              allow_extra: [
+                {
+                  name: "ruleOptionDefaults",
+                  reason: "A parameter of the loader, not a key of the file.",
+                },
+              ],
+            },
+            relation: "equal",
+            right: {
+              file: "skills/agent-browser-shield-install/SKILL.md",
+              select: { pattern: "(?m)^ *- `([A-Za-z]+)` \\(" },
+              require_match: true,
+            },
+          },
+        ],
+      },
+    },
     // House style uses em dashes.
     "omnicaliber/no-em-dash": { enabled: false },
     "omnicaliber/front-matter-truncated-value": { severity: "error" },
