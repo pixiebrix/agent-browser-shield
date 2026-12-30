@@ -202,6 +202,8 @@ keys:
   human flipping the toggle. Intended for automation builds (CDP, Browserbase).
   The export shape is documented in
   [`extension/data/debug-trace.schema.json`](./extension/data/debug-trace.schema.json).
+- `placeholderAdaptivePalette` (boolean, default off, experimental) — pick a
+  light or dark placeholder palette from the surrounding page background.
 - `siteDenylist` (array of URL Pattern strings, default `[]`) — start with these
   hosts already in the per-site enforcement denylist. When the active tab's
   top-frame URL matches any entry, every rule is paused on that tab. Each entry

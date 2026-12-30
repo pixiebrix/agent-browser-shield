@@ -1,5 +1,128 @@
 # OmniCaliber dogfood report
 
+## 0.22.0
+
+On 2026-12-30 we upgraded from 0.21.0 on Apple silicon running macOS. With only
+the installer, worker and script lock changed, both versions exited 0 with no
+findings on the uncached repository check, and all 36 plugin cases passed. Speed
+didn't change (about 1.1 s for each, including `uvx` startup).
+
+### What we adopted
+
+**`omnicaliber/name-sets`, with eleven comparisons.** It has been available
+since 0.18.0 and we had overlooked these pairs. The 0.22.0 example that compares
+`.env.example` with code sent us looking. It found three problems on `main`,
+with every other check passing:
+
+- `.tool-versions` and `extension/package.json` pinned Bun 1.1.38, and CI used
+  1.3. With `--frozen-lockfile`, 1.1.38 exits 0 but doesn't follow our
+  `bun.lock`: 117 of 482 packages that we compared had another version. With
+  1.3.14, none did.
+- Two scripts read `OPENROUTER_API_KEY`, and `env.sample` didn't mention it.
+- Two lists of the keys in the build's defaults file each lacked one:
+  `debugTrace` in the install skill, and `placeholderAdaptivePalette` in the
+  root README.
+
+We then made 16 breaking edits in scratch copies, and all of them failed the
+check. A wrong name gave exit 1 in 13 cases. Deleting a file, renaming a file
+and renaming a helper function stopped the run with exit 2. We needed no Python
+for any of this.
+
+### Bugs in 0.22.0
+
+1. **A comparison between two undiscovered files never runs on a directory.**
+   Put `24` in `.nvmrc` and `nodejs 25` in `.tool-versions`. Compare them with
+   `name-sets`, and set `require_match: true` on both sides. `check .` exits 0
+   and prints nothing. `check . .nvmrc` exits 1 with the mismatch.
+   `--error-on missing-comparison-file` doesn't help, because both files exist.
+   The rules reference says that an exact path "does not expand discovery", but
+   `require_match` reads like a promise that the comparison ran. We expected
+   exit 2, or at least a warning. Our workaround pairs each dotfile with a
+   workflow, which discovery does find, and a comment in `omnicaliber.json5`
+   explains why. 0.21.0 also skips such a pair.
+2. **`--rule-coverage` hides that comparison.** If another comparison ran, the
+   text report lists only that one. The skipped one shows up as a higher count
+   for "Paths outside all comparison patterns". Please list each configured
+   comparison, including those that didn't start. If none ran, the report does
+   say "No comparison ran".
+3. **`plugin test-suite` rejects an array under `stop`.** It exits 2 with
+   "invalid type: map, expected a string". The release note says "Project tests"
+   and the reference documents the array for `omnicaliber test`, so this may be
+   intended. The message doesn't say so. We wanted one case in which the skill
+   and the docs page both fail to parse.
+4. **The docs at the v0.22.0 tag still describe 0.21.0.** The pre-commit and
+   Python guides pin 0.21.0. Several 0.22.0 features, such as `case_sensitive`
+   and test plans, are marked "Unreleased". This is the fourth report with this
+   problem.
+
+### Requests
+
+- **Several peers for one side.** We compare the Bun version in CI with three
+  files, so the same `left` block appears three times. Our eleven comparisons
+  take 178 lines. Let `right` take a list, or let us name a selector and reuse
+  it.
+- **One finding for one wrong name.** Changing Bun in `.tool-versions` gave 8
+  errors: one for the wrong version, and one for each of the 7 places in the
+  workflows that have the right one. One finding with related locations would be
+  easier to read.
+- **Stop after a rejected key.** Our glossary trial sent all 24 requests after
+  the first one returned HTTP 401.
+- **Warn about a line that a pattern almost reads.** Our first version pattern
+  didn't allow quotes. One workflow with `bun-version: "1.1.38"` passed, because
+  the other workflows still satisfied `require_match`. A review caught it. We
+  now capture any value. An option for the expected number of matches, or for a
+  match in every file, would help.
+- **An array selector for TypeScript.** It would let us select the items of
+  `RESERVED_KEYS`. We match the optional fields of an interface with a regular
+  expression, and exempt one name that isn't a key.
+
+### What we liked and disliked
+
+`require_match` is the best part of `name-sets`. When we renamed the helper that
+reads environment variables, the check stopped instead of comparing an empty
+list. The new coverage layout is also much easier to read, with both sides of
+each comparison and their counts. We'd miss `version-pins` most: it caught the
+hook-only bump again during this upgrade.
+
+The first bug bothers us most. We found it only because we tested a dotfile pair
+before writing the real configuration. A check that looks configured and never
+runs is worse than no check.
+
+### What we skipped
+
+- **Ignoring case, and `max_files`.** Our names must match exactly. The largest
+  group is 21 scripts, below the default of 32.
+- **Baseline notices.** We have no baseline.
+- **`pack try --summary`.** It cuts the output for our records from 58,892 to
+  5,934 bytes, but it's still JSON on one line, and we asked for text. With
+  `--full-excerpts` it prints 66,718 bytes, more than the full report.
+- **`plugin preview-view --summary`.** We have no semantic views.
+- **The cache flags.** We have no remote cache. `--require-remote` without one
+  exits 2 and prints only `remote_required`. Say which setting is missing.
+- **`omnicaliber/member-names`.** It reviews Rust, and we have none.
+- **Fixtures for local links.** Our tests use `plugin test-suite`.
+- **The glossary rule.** We tried again with eight invented sentences about our
+  rule verbs. `--plan` was useful: it priced three rounds at $0.000446544
+  without a request. The real run returned HTTP 401 for every request, so we
+  still have no scores. The ledger estimates the same amount and reports 24
+  unknown charges. No paid checks run in hooks or CI.
+
+### Earlier feedback, retested
+
+| Item                                               | Status in 0.22.0                            |
+| -------------------------------------------------- | ------------------------------------------- |
+| `--case` accepts the full name from `--list`       | Open                                        |
+| Current pins in the guides                         | Open, see bug 4                             |
+| Show `require_match` in the first registry example | Partly: the examples README now explains it |
+| Text summary for `pack try`                        | Partly: shorter, still JSON                 |
+| Name the worker version when its API is too old    | Open: "Worker version unknown"              |
+| uv supplied by the hook                            | Open                                        |
+| Suppression for a paragraph                        | Open: not in the docs                       |
+| Section order in `required-sections`               | Open: the reference says "any order"        |
+| Optional patterns in test cases                    | Open: `"optional/*.ts" matches no file`     |
+| An override that inherits required options         | Open: omitting `level` still exits 2        |
+| Items of a named TypeScript array                  | Open: `keys` reads objects, not arrays      |
+
 ## 0.17.0 through 0.21.0
 
 On 2026-12-29 we upgraded from 0.16.0 to 0.21.0 on Apple silicon running macOS.

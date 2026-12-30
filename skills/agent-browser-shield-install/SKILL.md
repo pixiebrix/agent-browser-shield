@@ -209,6 +209,13 @@ JSON override file instead of using the hosted ZIP.
      that mutates while hidden (lazy widgets, periodic refreshes, late
      prompt-injection payloads) would otherwise reach the consumer unredacted.
 
+   - `debugTrace` (boolean, default **off**) — start with the debug-trace
+     recorder enabled. It records every rule-driven mutation to IndexedDB and
+     exposes `window.__abs_dumpTrace()` for CDP-driven harnesses, so false
+     positives can be investigated after the fact. Enable for automation
+     harnesses that should have a trace of every session without a human
+     flipping the popup toggle.
+
    - `placeholderAdaptivePalette` (boolean, default **off**, experimental) —
      sample each placeholder's ancestor backgrounds at insert time and pick a
      light or dark stripe palette so redactions on dark-themed pages don't flare

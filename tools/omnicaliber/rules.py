@@ -3,7 +3,7 @@
 
 # /// script
 # requires-python = ">=3.14"
-# dependencies = ["omnicaliber-worker==0.21.0"]
+# dependencies = ["omnicaliber-worker==0.22.0"]
 # ///
 """OmniCaliber rules for this repository. README.md says what each one checks."""
 
