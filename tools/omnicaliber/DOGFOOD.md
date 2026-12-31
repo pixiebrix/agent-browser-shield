@@ -85,7 +85,7 @@ default for exact paths.
 | Current pins in the guides                      | Open, see problem 2                                     |
 | Optional patterns in test cases                 | Done: use `optional_files`. 0.22.0 had it, we missed it |
 | One finding for one wrong name                  | Open: a wrong Node version in `.tool-versions` gives 8  |
-| Several peers for one side                      | Open: five comparisons still repeat a workflow block    |
+| Several peers for one side                      | Open: three comparisons still repeat the Bun block      |
 | `--case` accepts the full name from `--list`    | Open                                                    |
 | Text summary for `pack try`                     | Open: still 5,934 bytes of JSON                         |
 | Name the worker version when its API is too old | Open: "Worker version unknown"                          |

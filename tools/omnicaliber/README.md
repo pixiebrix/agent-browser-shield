@@ -34,10 +34,10 @@ broken link in an untracked note fails locally, and a link to a file that you
 forgot to `git add` fails only in CI.
 
 A rule that can't read one of its files stops the run with exit code 2. So does
-a deleted file in a `name-sets` comparison, but only because the hook passes
-`--error-on missing-comparison-file`. Without it, a comparison of two dotfiles,
-such as `.nvmrc` and `.tool-versions`, passes after one of them is deleted. Pass
-the same option when you run the CLI yourself.
+a deleted file in a `name-sets` comparison. For `.nvmrc` and `.python-version`,
+that depends on `--error-on missing-comparison-file`, which the hook passes.
+Without it, deleting either one passes without a message, so pass the same
+option when you run the CLI yourself.
 
 ## Change a check
 
