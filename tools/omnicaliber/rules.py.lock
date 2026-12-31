@@ -3,13 +3,13 @@ revision = 5
 requires-python = ">=3.14"
 
 [manifest]
-requirements = [{ name = "omnicaliber-worker", specifier = "==0.22.0" }]
+requirements = [{ name = "omnicaliber-worker", specifier = "==0.23.0" }]
 
 [[package]]
 name = "omnicaliber-worker"
-version = "0.22.0"
+version = "0.23.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/22/4b/aa0bc79f68d3f61b2b444e686cc368d030c743f210e21bbd0e4ff11fac46/omnicaliber_worker-0.22.0.tar.gz", hash = "sha256:c789ab99eeffd465af75ee6e04b3d499c8ed39e2e65288ac0be63ccdbb90282b", size = 23883, upload-time = "2026-12-30T18:41:17.057Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/cb/6a6fc767cb0ebf3b092281eefab9d4578a965458859e98dae8846fd6013d/omnicaliber_worker-0.23.0.tar.gz", hash = "sha256:a1741b07a7c1b22c3a8bc205b687b8f9ce5e509c350710dcc75d49a91a578e06", size = 24360, upload-time = "2026-12-31T05:46:02.485Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/db/20/52244d0463601e622563cfc4fb7b3d1126a79fdc5cd1a23f010850ad7b68/omnicaliber_worker-0.22.0-py3-none-any.whl", hash = "sha256:1a41d70abae2727be22e8598b97c8040c6c49e024c4bef0b813c8f77d90963e1", size = 27197, upload-time = "2026-12-30T18:41:16.273Z" },
+    { url = "https://files.pythonhosted.org/packages/71/3e/b1828f0e4d7b33943e80626cd5e48622f415aa2cb4af629e440266f835ff/omnicaliber_worker-0.23.0-py3-none-any.whl", hash = "sha256:b5a7a9b24445795ada98e8c14c21fcb98e098aacced1cc203df09cfa05b618b0", size = 27675, upload-time = "2026-12-31T05:46:01.748Z" },
 ]
