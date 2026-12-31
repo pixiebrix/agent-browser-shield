@@ -175,7 +175,7 @@ repos:
   # file breaks links in files that the commit doesn't touch.
   # `rev` and the worker version in tools/omnicaliber/rules.py move together.
   - repo: https://github.com/omnicaliber/omnicaliber-pre-commit
-    rev: v0.22.0
+    rev: v0.23.0
     hooks:
       - id: omnicaliber
         name: OmniCaliber (cross-file consistency)
@@ -185,6 +185,8 @@ repos:
           - --no-env-file
           - --error-on
           - unmatched-override
+          - --error-on
+          - missing-comparison-file
           - .
         # The rules are a uv script; CI's pre-commit job has no uv of its own.
         additional_dependencies: ["uv==0.12.10"]

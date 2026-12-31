@@ -19,23 +19,19 @@
     "omnicaliber/name-sets": {
       enabled: true,
       options: {
-        // A run on a directory starts a comparison only from a file that
-        // discovery finds. It doesn't find .nvmrc, .python-version,
-        // .tool-versions or env.sample, so each one is paired with a file that
-        // it does find.
+        // A comparison of two dotfiles is skipped without a message if one of
+        // them is deleted. `--error-on missing-comparison-file` in the hook
+        // stops the run instead.
         comparisons: [
-          // Runtime versions: CI is the reference. The patterns also capture a
-          // value such as `latest`, so that it fails instead of being skipped.
+          // Runtime versions: everything is compared with .tool-versions, except
+          // the packageManager fields. The workflow patterns also capture a value
+          // such as `latest`, so that it fails instead of being skipped.
           {
-            left: {
-              file: ".github/workflows/*.yml",
-              select: { pattern: "node-version: ['\"]?([0-9]+|[^\\s'\"]+)" },
-              require_match: true,
-            },
+            left: { file: ".nvmrc", select: { pattern: "^([0-9]+)" }, require_match: true },
             relation: "equal",
             right: {
-              file: ".nvmrc",
-              select: { pattern: "^([0-9]+)" },
+              file: ".tool-versions",
+              select: { pattern: "(?m)^nodejs ([0-9]+)" },
               require_match: true,
             },
           },
@@ -54,14 +50,14 @@
           },
           {
             left: {
-              file: ".github/workflows/*.yml",
-              select: { pattern: "python-version: ['\"]?([0-9]+\\.[0-9]+|[^\\s'\"]+)" },
+              file: ".python-version",
+              select: { pattern: "^([0-9]+\\.[0-9]+)" },
               require_match: true,
             },
             relation: "equal",
             right: {
-              file: ".python-version",
-              select: { pattern: "^([0-9]+\\.[0-9]+)" },
+              file: ".tool-versions",
+              select: { pattern: "(?m)^python ([0-9]+\\.[0-9]+)" },
               require_match: true,
             },
           },
