@@ -1,5 +1,102 @@
 # OmniCaliber dogfood report
 
+## 0.23.0
+
+On 2026-12-31 we upgraded from 0.22.0 on Apple silicon running macOS. With only
+the installer, worker and script lock changed, both versions exited 0 with no
+findings on the uncached repository check, and all 36 plugin cases passed.
+Before we changed the worker, `version-pins` caught the hook-only bump again.
+
+### What we adopted in 0.23.0
+
+**Comparing two dotfiles directly.** This was the first bug in our last report,
+and it's fixed. `.nvmrc` and `.python-version` are now compared with
+`.tool-versions` instead of with seven workflows. Putting `22` in `.nvmrc` gives
+2 errors, where the old comparison gave 6. On 0.22.0 the new configuration exits
+0 with the same mistake.
+
+We also added `--error-on missing-comparison-file` to the hook, because of the
+first item below. We made eight breaking edits in a scratch copy: wrong versions
+in each kind of file, deleted dotfiles, an empty `.nvmrc` and a missing `nodejs`
+line. With the option, the check failed for all of them.
+
+### Problems in 0.23.0
+
+1. **Deleting one dotfile still passes without a message.** Compare `.nvmrc`
+   with `.tool-versions`, with `require_match: true` on both sides, and delete
+   `.nvmrc`. `check .` exits 0 and prints nothing. The command-line reference
+   does say that a scan checks the pair "when it finds both files", and
+   `--error-on missing-comparison-file` gives exit 2 and names the file. But an
+   empty `.nvmrc` stops the run and a deleted one doesn't, which is hard to
+   guess. We expected `require_match` to cover both, or at least a warning.
+2. **The docs at the v0.23.0 tag still describe 0.22.0.** The pre-commit and
+   Python guides pin 0.22.0. The sections on `workflow-pins` and `comment_spans`
+   say "Unreleased", next to a `TODO(release:0.23.0)` comment. The rules
+   reference for `name-sets` still says to name a file explicitly "when
+   discovery skips it", which this release made unnecessary for a pair. This is
+   the fifth report with this problem. A release check that fails on those TODO
+   comments would catch most of it.
+
+### Requests for 0.23.0
+
+- **`comment_spans` in file sets.** Our comments name rule IDs in backticks, and
+  a rename can leave them stale. `abs/known-rule-ids` already compares Markdown
+  with the catalog, so we added a set of source files that requires `source` and
+  `comment_spans`. The run exits 2 with "requires must list any of prose,
+  source, front_matter, data, references, and declarations". Only a document
+  rule can ask for comments, and it can't read the catalog. The guide doesn't
+  mention the limit. A trial document rule worked well: it read every
+  TypeScript, JavaScript and Python file that we gave it and found 64 IDs. One
+  isn't a rule, because it names a factory, and none is stale.
+- **Major and minor versions in `workflow-pins`.** Our workflows use `24`,
+  `'3.14'` and `1.3.x`. The rule needs X.Y.Z, so it exits 2 with 13 messages.
+  With exact Bun versions in a scratch copy it worked, and a wrong one gave a
+  single error that said which version to use. Let a pin compare only the parts
+  that the workflow gives. We'd then replace three comparisons and their regular
+  expressions, and a quoted version couldn't slip past a pattern.
+
+### What we liked and disliked in 0.23.0
+
+The dotfile fix arrived a day after we reported it, and it made our
+configuration shorter. The coverage report now lists all eleven comparisons with
+the number of names on each side, and marks a pair that didn't run as
+`unstarted`. That's the first place we'd look if we doubted a check.
+
+We still don't like that a configured comparison can be skipped with exit 0. We
+have to know about the option, and pass it in every command. It should be the
+default for exact paths.
+
+### What we skipped in 0.23.0
+
+- **`workflow-pins` and `comment_spans`.** See the requests above. We didn't pin
+  CI to exact versions just to use the rule.
+- **Cache publishing, `--cache-access`, failure reasons and request estimates.**
+  We have no remote cache and no rule that calls a model.
+- **The glossary rule.** We didn't try it again. OpenRouter still returns HTTP
+  401 for our key, so we spent nothing.
+
+### Earlier feedback, retested on 0.23.0
+
+| Item                                            | Status in 0.23.0                                        |
+| ----------------------------------------------- | ------------------------------------------------------- |
+| A pair of undiscovered files never runs         | Fixed if both files exist, see problem 1                |
+| `--rule-coverage` hides that pair               | Fixed                                                   |
+| An array under `stop` in `plugin test-suite`    | Fixed: the message says only project tests accept it    |
+| Current pins in the guides                      | Open, see problem 2                                     |
+| Optional patterns in test cases                 | Done: use `optional_files`. 0.22.0 had it, we missed it |
+| One finding for one wrong name                  | Open: a wrong Node version in `.tool-versions` gives 8  |
+| Several peers for one side                      | Open: five comparisons still repeat a workflow block    |
+| `--case` accepts the full name from `--list`    | Open                                                    |
+| Text summary for `pack try`                     | Open: still 5,934 bytes of JSON                         |
+| Name the worker version when its API is too old | Open: "Worker version unknown"                          |
+| uv supplied by the hook                         | Open: the guide says to have it on `PATH`               |
+| Suppression for a paragraph                     | Open: not in the docs                                   |
+| Section order in `required-sections`            | Open: swapping two sections exits 0                     |
+| An override that inherits required options      | Open: omitting `level` still exits 2                    |
+| Items of a named TypeScript array               | Open: "expected an object literal"                      |
+| Stop after a rejected key                       | Not retested                                            |
+| Warn about a line that a pattern almost reads   | Not retested                                            |
+
 ## 0.22.0
 
 On 2026-12-30 we upgraded from 0.21.0 on Apple silicon running macOS. With only

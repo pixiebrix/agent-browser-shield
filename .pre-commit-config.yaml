@@ -185,6 +185,8 @@ repos:
           - --no-env-file
           - --error-on
           - unmatched-override
+          - --error-on
+          - missing-comparison-file
           - .
         # The rules are a uv script; CI's pre-commit job has no uv of its own.
         additional_dependencies: ["uv==0.12.10"]

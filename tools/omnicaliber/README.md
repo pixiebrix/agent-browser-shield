@@ -33,11 +33,11 @@ The checks read the working tree, including files that Git doesn't track yet. A
 broken link in an untracked note fails locally, and a link to a file that you
 forgot to `git add` fails only in CI.
 
-A rule that can't read one of its files stops the run with exit code 2. There is
-one gap: a `name-sets` comparison starts only from a file that the run
-discovers. `.nvmrc`, `.python-version`, `.tool-versions` and `env.sample` aren't
-discovered, so compare each one with a file that is, such as a workflow. A pair
-of undiscovered files passes without a check.
+A rule that can't read one of its files stops the run with exit code 2. So does
+a deleted file in a `name-sets` comparison, but only because the hook passes
+`--error-on missing-comparison-file`. Without it, a comparison of two dotfiles,
+such as `.nvmrc` and `.tool-versions`, passes after one of them is deleted. Pass
+the same option when you run the CLI yourself.
 
 ## Change a check
 
